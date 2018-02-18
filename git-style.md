@@ -22,8 +22,10 @@ this usage of the "review" process isn't so much to perform full code reviews an
 
 ## other suggestions
 
-it's unwise to leave PRs sitting open for too long. if they require substantial work or discussion, consider taking some of the remaining work outside;  
+- it's unwise to leave unmerged PRs sitting open for too long; they quickly get stale and out of sync. 
 
-always prefer to `rebase` instead of merge, especially on currently-active PR branches, to avoid repetitive RPR commit logs full of the same commits from their parent project.  
+- that PRs that are intended for discussion of work-in-progress should be clearly labeled with "DO NOT MERGE" or similar. this should a temporary situation. if it goes on long enough that other changes are coming into `dev`, its time to close the PR, rebase and reopen. remember that closed PRs are still available as discussion pages and can be linked back into issue pages.
+
+- generally prefer to `rebase` over `merge` when applicable, as it tends to keep the commit history more relevant and less repetitive.
 
 [... more to come? suggestions welcome]
