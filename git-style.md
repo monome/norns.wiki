@@ -4,7 +4,7 @@
 
 currently, norns is in a closed, alpha state of development. the only persistent branch in the repo is named `dev`. once the software is ready for a broader range of beta testing, we will create a `master` branch and begin proper semantic versioning. 
 
-- at that point, changes to `master` should only be made by merging from known-working states of `dev`, and each change should be accompanied by a version tag and probably a release binary.
+- at that point, changes to `master` should only be made by merging from known-working states of `dev`, and each change should be accompanied by a version tag and probably a release package.
 
 - a branch called `work` may exist at times. if it exists, it should be considered in a non-functional state; its purpose is to troubleshoot or share work-in-progress across machines.
 
