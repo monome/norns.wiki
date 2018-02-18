@@ -1,1 +1,0 @@
-**norns** is an open source, linux-based audio processing device developed by [monome](monome.org).
