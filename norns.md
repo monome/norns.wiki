@@ -1,1 +1,0 @@
-main code repository for **norns**, an open-source, linux-based audio processing device created by [monome](monome.org)
