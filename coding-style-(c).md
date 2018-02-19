@@ -7,7 +7,7 @@ this is a work in progress! please add to it, request clarification, point out d
 
 use `uncrustify` with the included `uncrustify.cfg` to enforce formatting rules. in a nutshell, they are:
 
-- 2-space indentation
+- 4-space indentation
 - always spaces, never tabs
 - 80 columns; reflow long comments
 - no enforcement of LF / CR (native line breaks)
