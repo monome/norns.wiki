@@ -11,6 +11,7 @@ this is a work in progress! please add to it, request clarification, point out d
 * `function foo()` is preferred to `foo = function()`
 * use colon operator as separator for instance methods (Midi:event)
 * use dot as separator for class methods (Midi.add)
+* separate function arguments with a comma and a space: `foo(a, b, c)`
 
 ### local variables
 
