@@ -4,6 +4,6 @@ this is the main repository for developing application functionality.
 
 related repositories:
 
-https://github.com/tehn/norns-image - linux system and kernel configuration
+https://github.com/monome/norns-image - linux system and kernel configuration
 
-https://github.com/ngwese/maiden - web-based script editor / IDE
+https://github.com/monome/maiden - web-based script editor / IDE
