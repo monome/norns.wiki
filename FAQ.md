@@ -1,3 +1,7 @@
+## Collected Questions and Answers
+
+### Please help us collect helpful tips shared on [llllllll.co](https://llllllll.co)
+
 _Should I use the bottom power-off button?_
 
 NO. Use this _only_ if you have a system lockup. You'll risk losing data by using the bottom button. Use `SYSTEM > SLEEP` in the menu.
