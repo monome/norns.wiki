@@ -7,3 +7,5 @@ related repositories:
 https://github.com/monome/norns-image - linux system and kernel configuration
 
 https://github.com/monome/maiden - web-based script editor / IDE
+
+https://github.com/monome/dust - user data for the norns system
