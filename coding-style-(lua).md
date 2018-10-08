@@ -7,7 +7,7 @@ this is a work in progress! please add to it, request clarification, point out d
 * 2-space indentation
 * double quotes for strings
 * snake_case for variables, modules and functions
-* capitalized names for metatables representing classes: `ParamSet`, `Screen`
+* capitalized names for metatables representing classes: `ParamSet`, `ControlSpec`, 'Control'
 * `function foo()` is preferred to `foo = function()`
 * use colon operator as separator for instance methods (Midi:event)
 * use dot as separator for class methods (Midi.add)
