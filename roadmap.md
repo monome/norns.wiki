@@ -6,15 +6,12 @@ a list of broad goals (less granular than individual issues)
 
 **proposition**
 
-- standalone audio manager (jack client) with levels and routing
-- built in to matron, or separate module IPC with matron
-- softcut and fx
-- auxiliary interconnection to other applications (ie sc, pd, chuck, etc) and possibly plugin hosting
+- *new crone* - standalone audio mixer (jack client) with aux/insert fx, adc monitor, VU reporting
+- OSC/IPC with matron
+- auxiliary interconnection to other applications, including *softcut* (ie sc, pd, chuck, etc)
 
-**short term solutions**
-
-- dual `scsynth` where engine is on one, fx/management on the other
-- single `scsynth` with reduced performance
+- *softcut* standalone (jack client)
+- OSC/IPC with matron
 
 
 # update process
