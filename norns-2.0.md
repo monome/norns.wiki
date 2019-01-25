@@ -4,13 +4,13 @@ on startup the last script will be resumed, in PLAY mode.
 
 PLAY means the screen, encoders, and keys are all managed by the user script. it's the script's interface.
 
-SYSTEM mode is where you select a script, change parameters, and control various system-level operations.
+EDIT (need a different word??) mode is where you select a script, change parameters, and control various system-level operations.
 
 toggle between PLAY and SYSTEM with a short press of KEY1.
 
-# SYSTEM
+# EDIT (?)
 
-SYSTEM mode has several views, navigated with ENC1. imagine the panels as four screens horizontally, as shown by the position indicator which briefly appears when rotating ENC1. the screens are:
+EDIT mode has several views, navigated with ENC1. imagine the panels as four screens horizontally, as shown by the position indicator which briefly appears when rotating ENC1. the screens are:
 
 `LEVELS - TAPE - HOME - PARAMS`
 
