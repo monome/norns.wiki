@@ -68,7 +68,31 @@ if selected, KEY3 again to START play. KEY3 again to STOP. file will auto-stop a
 
 ### REC
 
+KEY3 arms recording. press KEY3 again to START, then once again to STOP.
 
+file names are ascending numbers and stored in `/dust/audio/tape/`
+
+remaining recording time shown on bottom right
 
 
 ## PARAMS
+
+parameters are defined by the script.
+
+(todo: additionally system audio params, etc)
+
+- ENC2 to scroll
+- ENC3 to change
+- some parameters (such as FILE and TRIGGER accept KEY3 for actions)
+
+(below will change in future)
+
+hold KEY1 to access pset and mapping menu. with KEY1 held:
+
+- ENC2 to scroll
+- ENC3 to change value
+- KEY3 to save/load
+
+psets are stored in `/dust/data/(scriptname)`
+
+toggle MIDI-CC MAPPING on and the param screen now shows cc channels. params with a dash are mappable. use ENC3 to scroll cc number. push KEY3 to toggle MIDI LEARN, where the next incoming midi cc will be assigned to the parameter.
