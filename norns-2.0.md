@@ -2,15 +2,13 @@
 
 on startup the last script will be resumed, in PLAY mode.
 
-## PLAY
-
 PLAY means the screen, encoders, and keys are all managed by the user script. it's the script's interface.
 
 EDIT (need a different word??) mode is where you select a script, change parameters, and control various system-level operations.
 
 toggle between PLAY and SYSTEM with a short press of KEY1.
 
-## EDIT (?)
+# EDIT (?)
 
 EDIT mode has several views, navigated with ENC1. imagine the panels as four screens horizontally, as shown by the position indicator which briefly appears when rotating ENC1. the screens are:
 
@@ -20,17 +18,17 @@ we start at HOME. rotate ENC1 counterclockwise (left) to go to TAPE then LEVELS,
 
 when at the HOME screen push KEY2 to toggle system details: battery, cpu%, cpu temp, disk free, IP address, software version
 
-### HOME
+## HOME
 
 use ENC2 to scroll, KEY3 to go forward, KEY2 to go back.
 
 you have three options:
 
-#### SELECT
+### SELECT
 
 select a script to run. upon selection you'll be presented with an information preview of the script. use ENC2 to scroll and read the preview. KEY3 again to load, which will activate the script and take you to PLAY mode.
 
-#### SYSTEM
+### SYSTEM
 
 system options:
 
@@ -39,11 +37,11 @@ system options:
 - WIFI
 - RESET AUDIO
 
-#### SLEEP
+### SLEEP
 
 cleanly shuts down norns
 
-### LEVELS
+## LEVELS
 
 a mixer for the fundamental signals in the norns system:
 
@@ -56,19 +54,19 @@ a mixer for the fundamental signals in the norns system:
 
 use KEY2 and KEY3 to move the selection left/right. the highlighted bars are then controlled with ENC2 and ENC3.
 
-### TAPE
+## TAPE
 
 tape can play back and record sound files.
 
 KEY2 toggles focus between PLAY and REC.
 
-#### PLAY
+### PLAY
 
 KEY3 opens a file selector. ENC2 to scroll, KEY3 to navigate tree and select a file, KEY2 to cancel.
 
 if selected, KEY3 again to START play. KEY3 again to STOP. file will auto-stop at end.
 
-#### REC
+### REC
 
 KEY3 arms recording. press KEY3 again to START, then once again to STOP.
 
@@ -77,7 +75,7 @@ file names are ascending numbers and stored in `/dust/audio/tape/`
 remaining recording time shown on bottom right
 
 
-### PARAMS
+## PARAMS
 
 parameters are defined by the script.
 
@@ -98,7 +96,3 @@ hold KEY1 to access pset and mapping menu. with KEY1 held:
 psets are stored in `/dust/data/(scriptname)`
 
 toggle MIDI-CC MAPPING on and the param screen now shows cc channels. params with a dash are mappable. use ENC3 to scroll cc number. push KEY3 to toggle MIDI LEARN, where the next incoming midi cc will be assigned to the parameter.
-
-# SIGNAL FLOW
-
-TODO: diagram of signal flow
