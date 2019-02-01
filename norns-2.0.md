@@ -1,4 +1,4 @@
-# modes
+# MODE: PLAY
 
 on startup the last script will be resumed, in PLAY mode.
 
@@ -8,7 +8,7 @@ EDIT (need a different word??) mode is where you select a script, change paramet
 
 toggle between PLAY and SYSTEM with a short press of KEY1.
 
-# EDIT (?)
+# MODE: EDIT (call this something else?)
 
 EDIT mode has several views, navigated with ENC1. imagine the panels as four screens horizontally, as shown by the position indicator which briefly appears when rotating ENC1. the screens are:
 
@@ -96,3 +96,7 @@ hold KEY1 to access pset and mapping menu. with KEY1 held:
 psets are stored in `/dust/data/(scriptname)`
 
 toggle MIDI-CC MAPPING on and the param screen now shows cc channels. params with a dash are mappable. use ENC3 to scroll cc number. push KEY3 to toggle MIDI LEARN, where the next incoming midi cc will be assigned to the parameter.
+
+# SIGNAL FLOW
+
+_TODO: diagram_
