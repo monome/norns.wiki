@@ -1,6 +1,6 @@
 scripting syntax updates for 2.0
 
-# new
+# NEW
 
 ## softcut
 
@@ -30,7 +30,7 @@ _TODO_ and cross-reference signal flow chart
 
 
 
-# breaking changes
+# BREAKING CHANGES
 
 ## metro
 
