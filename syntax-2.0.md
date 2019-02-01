@@ -6,9 +6,22 @@ scripting syntax updates for 2.0
 
 softcut is independent of the engine system.
 
+(see `lua/core/softcut.lua` in advance of formal docs)
+
 ## tape
 
+```
+audio.tape_play_open(file)
+audio.tape_play_start()
+audio.tape_play_stop()
+audio.tape_record_open(file)
+audio.tape_record_start()
+audio.tape_record_stop()
+```
+
 ## mix
+
+_TODO_ and cross-reference signal flow chart
 
 ## devices
 
