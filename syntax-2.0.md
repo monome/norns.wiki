@@ -78,4 +78,12 @@ o = metro.init{time = 2, count = 10, event = function(x) print(x) end}
 
 ## beatclock lib
 
-- menu list selection of ports needs to be updated to vport system
+- for some scripts, menu list selection of ports needs to be updated to vport system
+
+ie in `awake` line 156 below
+
+```
+154   params:add{type = "number", id = "midi_out_device", name = "midi out device",
+155     min = 1, max = 4, default = 1,
+156     action = function(value) midi_out_device = midi.connect(value) end}
+```
