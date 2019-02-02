@@ -70,6 +70,7 @@ o = metro.init{time = 2, count = 10, event = function(x) print(x) end}
 
 - all grid commands `led`, `all`, `refresh` must be changed from dot to colon
 - grid instances `g.event` -> `g.key`
+- grid dimensions `g.rows() -> g.rows` and `g.cols() -> g.cols`
 - all midi commands must be changed from dot to colon
 
 ### norns study  must be updated!
