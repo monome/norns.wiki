@@ -65,12 +65,14 @@ o = metro.init{time = 2, count = 10, event = function(x) print(x) end}
 
 - instance methods use colon instead of dot, ie `g.led(...)` -> `g:led(...)`
 - grid callback function renamed `g.event` -> `g.key`
+- device `attached()` function no longer present. check `g.device` for nil instead.
 
 ### dust script fix
 
 - all grid commands `led`, `all`, `refresh` must be changed from dot to colon
 - grid instances `g.event` -> `g.key`
 - grid dimensions `g.rows() -> g.rows` and `g.cols() -> g.cols`
+- `g.attached()` -> `g.device`
 - all midi commands must be changed from dot to colon
 
 ### norns study  must be updated!
