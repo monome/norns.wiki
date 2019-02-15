@@ -6,7 +6,50 @@ scripting syntax updates for 2.0
 
 softcut is independent of the engine system.
 
-(see `lua/core/softcut.lua` in advance of formal docs)
+```
+softcut.enable(voice,value)
+
+softcut.level(voice,value)
+softcut.pan(voice,value)
+
+softcut.level_input_cut(ch,voice,value)
+softcut.level_cut_cut(src,dst,value)
+
+softcut.rate(voice,val)
+
+softcut.play(voice,val)
+softcut.position(voice,val)
+softcut.fade_time(voice,val)
+
+softcut.loop(voice,val)
+softcut.loop_start(voice,val)
+softcut.loop_end(voice,val)
+
+softcut.rec(voice,val)
+softcut.rec_level(voice,val)
+softcut.pre_level(voice,val)
+softcut.rec_offset(voice,val)
+
+softcut.voice_sync(src,dst,value)
+
+softcut.level_slew_time(voice,val)
+softcut.rate_slew_time(voice,val)
+
+softcut.buffer(voice,index)
+softcut.buffer_clear()
+softcut.buffer_clear_channel(ch)
+softcut.buffer_clear_region(start,stop)
+softcut.buffer_clear_region_channel(ch,start,stop)
+softcut.buffer_read_mono(file, start_src, start_dst, dur, ch_src, ch_dst)
+softcut.buffer_read_stereo(file, start_src, start_dst, dur)
+
+softcut.phase_quant(voice,value)
+softcut.poll_start_phase()
+softcut.poll_stop_phase()
+softcut.event_phase(f) -- sets phase callback function
+```
+
+
 
 ## tape
 
@@ -21,7 +64,38 @@ audio.tape_record_stop()
 
 ## mix
 
-_TODO_ and cross-reference signal flow chart
+_TODO_ cross-reference signal flow chart
+
+_FIXME_ this should likely be inside a params sub-group rather than direct-accessed?
+
+```
+audio.level_adc(l)
+audio.level_dac(l)
+audio.level_ext(l)
+audio.level_monitor(l)
+audio.level_tape(l)
+audio.level_cut(l)
+
+audio.monitor_mono()
+audio.monitor_stereo()
+
+audio.level_adc_cut(l)
+audio.level_ext_cut(l)
+
+audio.rev_on()
+audio.rev_off()
+audio.rev_param(name, val)
+audio.level_ext_rev(l)
+audio.level_monitor_rev(l)
+audio.level_cut_rev(l)
+audio.level_rev_dac(l)
+
+audio.comp_on()
+audio.comp_off()
+audio.comp_param(name, val)
+audio.comp_mix(val)
+```
+
 
 ## devices
 
