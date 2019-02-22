@@ -163,3 +163,7 @@ ie in `awake` line 156 below
 155     min = 1, max = 4, default = 1,
 156     action = function(value) midi_out_device = midi.connect(value) end}
 ```
+
+## include paths
+
+libraries and include paths have been moved around in norns, which means some include paths (ie. for requiring engine lua libraries like `require 'jah/ack'`) has to be updated (ie. to `require 'ack'`).
