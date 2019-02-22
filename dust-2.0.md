@@ -1,5 +1,3 @@
-# HOLD UP. THIS IS CHANGING. BELOW WILL CHANGE.
-
 # folder layout
 
 ```
