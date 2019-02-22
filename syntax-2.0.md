@@ -166,4 +166,4 @@ ie in `awake` line 156 below
 
 ## include paths
 
-libraries and include paths have been moved in 2.0, which means some 1.0 include paths (ie. for requiring engine lua libraries like `require 'jah/ack'` or ´require 'jah/formatters'`) has to be updated (ie. to `require 'ack'` and ´require 'formatters'`).
+libraries and include paths have been moved in 2.0, which means some 1.0 include paths (ie. for requiring engine lua libraries like `require 'jah/ack'` or `require 'jah/formatters'`) has to be updated (ie. to `require 'ack'` and `require 'formatters'`).
