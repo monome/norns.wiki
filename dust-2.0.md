@@ -7,7 +7,8 @@ dust/
   data/
     system.state
     system.pset
-  (projects/)
+  scripts/
+    (projects/)
 ```
 
 where `projects` also can have an internal `data` and `audio` and `lib` folder.
@@ -19,13 +20,13 @@ where `projects` also can have an internal `data` and `audio` and `lib` folder.
 
 ## data
 
-this is the "local" data folder, where system and script pset data are stored in a folder tree. ie, `awake` puts its data in `dust/data/awake`.
+this is the "local" data folder, where system and script pset data are stored in a folder tree. ie, `awake` puts its data in `dust/data/awake`. the param system automatically creates/uses these folders.
 
 ## scripts/projects
 
-scripts go in the root `dust` folder.
+scripts go in the `scripts` folder.
 
-they can have their own subfolder if needed/desired for organization. for example, if a script includes audio files, default data files, or a private lib (let's call this a "project") it should have its own folder. ie:
+they can have their own subfolder if needed/desired for organization. for example, if a script includes audio files, default data files, or lib (let's call this a "project") it should have its own folder. ie:
 
 ```
 dust/thing
@@ -39,19 +40,20 @@ dust/thing
 projects can be nested into subfolders:
 
 ```
-dust/tehn/awake
-dust/tehn/mlr
+dust/sky/awake
+dust/sky/mlr
 ```
 
 # libs
 
-lua files in a `lib` subfolder are "private" and can/should only be used by the owning script. this is to help prevent future breakage.
+lua files in a `lib` subfolder are "private" and should only be used by the owning script. this is to help prevent future breakage.
 
 within a script, include a private lib this way: `include("special")
 
 this helper function checks the lib folder of the calling script.
 
 if you want to contribute a lib for shared use, please use the main norns repo: `/norns/lua/user/lib`
+
 
 
 # menu select
@@ -74,13 +76,15 @@ basically if the script is the same name as its enclosing folder, it simplifies 
 
 # sharing
 
-the existing `dust` repo (community script repo) needs to be restructured (and renamed, tbd) and ensure everything is 2.0 syntax correct.
+the existing `dust` repo (community script repo) will be evaluated to ensure everything is 2.0 syntax correct.
 
-we will continue to have a community repo, which requires moderation and approvals/feedback.
+the new shared/community repo is https://github.com/monome/we
 
-you can also create your own git repo for your script, or many scripts. ie, a repo called `tehn` where i put a bunch of scripts (likely considered personal, not collaboratively-geared?) or a repo called `mlr` that is more of an open invitation for collaboration. inside `dust` you can add your repo. **TODO add txt here**
+`we` requires moderation and approvals/feedback.
 
-you can simply post the plain text (or zip) to lines in the sharing thread (tbd)
+you can also create your own git repo for your script, or many scripts. ie, a repo called `tehn` where i put a bunch of scripts or a repo called `mlr` that is more of an open invitation for collaboration. inside `dust` you can add your repo.
+
+you can simply post the plain text (or zip) to lines in the Library category (tbd)
 
 you can post a gist link **TODO**
 
