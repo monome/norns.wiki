@@ -29,7 +29,7 @@ scripts go in the `scripts` folder.
 they can have their own subfolder if needed/desired for organization. for example, if a script includes audio files, default data files, or lib (let's call this a "project") it should have its own folder. ie:
 
 ```
-dust/thing
+dust/scripts/thing
   thing.lua
   lib/special.lua
   audio/noise.aiff
@@ -40,8 +40,8 @@ dust/thing
 projects can be nested into subfolders:
 
 ```
-dust/sky/awake
-dust/sky/mlr
+dust/scripts/sky/awake
+dust/scripts/sky/mlr
 ```
 
 # libs
