@@ -170,4 +170,4 @@ libraries and include paths have been moved in 2.0, which means some 1.0 include
 
 ## psets
 
-psets read and written by `params:read` and `params:write` are not done so from the same folders as in 1.0 and the pset path need to be updated (if subdirectory has been used it's not needed anymore).
+psets read and written by `params:read` and `params:write` are not done so from the same folders as in 1.0 and the pset path need to be updated (if subdirectory was included in the pset path it's likely not needed anymore).
