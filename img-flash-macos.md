@@ -109,7 +109,7 @@ replace `norns181008.img` with the proper update file.
 sudo dd if=norns181008.img of=/dev/disk2 bs=32m conv=sparse
 ```
 
-this will take awhile
+this will take awhile (15 minutes even) and no progress will be shown. just be patient.
 
 ## ok
 
