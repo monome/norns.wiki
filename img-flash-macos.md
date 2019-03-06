@@ -1,5 +1,6 @@
 # open a terminal!
 
+copy-paste the commands below.
 
 ## setup 
 
