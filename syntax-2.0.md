@@ -149,7 +149,11 @@ o = metro.init{time = 2, count = 10, event = function(x) print(x) end}
 - `g.attached()` -> `g.device`
 - all midi commands must be changed from dot to colon
 
-### norns study  must be updated!
+### norns study must be updated!
+
+## softcut is no longer an SC engine
+
+it's built-in. see the top of this document for commands. we can you help port softcut scripts, get in touch!
 
 
 ## beatclock lib
