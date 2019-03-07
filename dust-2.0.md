@@ -44,6 +44,8 @@ dust/scripts/sky/awake
 dust/scripts/sky/mlr
 ```
 
+SuperCollider engines can also go anywhere inside a project folder.
+
 # libs
 
 lua files in a `lib` subfolder are "private" and should only be used by the owning script. this is to help prevent future breakage.
