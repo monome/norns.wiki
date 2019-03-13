@@ -70,7 +70,7 @@ if selected, KEY3 again to START play. KEY3 again to STOP. file will auto-stop a
 
 KEY3 arms recording. press KEY3 again to START, then once again to STOP.
 
-file names are ascending numbers and stored in `/dust/audio/tape/`
+file names are ascending numbers and stored in `~/dust/audio/tape/`
 
 remaining recording time shown on bottom right
 
@@ -93,7 +93,7 @@ hold KEY1 to access pset and mapping menu. with KEY1 held:
 - ENC3 to change value
 - KEY3 to save/load
 
-psets are stored in `/dust/data/(scriptname)`
+psets are stored in `~/dust/data/(scriptname)`
 
 toggle MIDI-CC MAPPING on and the param screen now shows cc channels. params with a dash are mappable. use ENC3 to scroll cc number. push KEY3 to toggle MIDI LEARN, where the next incoming midi cc will be assigned to the parameter.
 
