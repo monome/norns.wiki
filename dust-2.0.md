@@ -17,6 +17,7 @@ dust/
 
 ## audio
 
+audio folder is no longer inside `dust/`
 ```
 audio/
   tape/
