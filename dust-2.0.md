@@ -2,59 +2,65 @@
 
 ```
 dust/
-  audio/
-    tape/
-  data/
-    system.state
-    system.pset
-  scripts/
-    (projects/)
 ```
 
-where `projects` also can have an internal `data` and `audio` and `lib` folder.
+scripts go here. ie:
+
+```
+dust/
+  awake/awake.lua
+  mlr/mlr.lua
+  mlr/mlr-mod.lua
+  we/angl.lua
+  we/test/draw.lua
+```
 
 ## audio
+
+```
+audio/
+  tape/
+  ...
+```
 
 - `tape` is where the tape recordings go, executed from the menu UI
 - other user audio files can be stored here. if scripts want to make their own local `audio` subfolder, they can (ie, if mlr wants to export clips, it can create `dust/audio/mlr` and export stuff there).
 
 ## data
 
-this is the "local" data folder, where system and script pset data are stored in a folder tree. ie, `awake` puts its data in `dust/data/awake`. the param system automatically creates/uses these folders.
+psets (parameter sets) get saved to a folder `data` inside the script folder. so if you use `awake` and save a pset through the param menu, it will get saved to `dust/awake/data/`
 
-## scripts/projects
+it is suggested that other script data gets saved inside this folder.
 
-scripts go in the `scripts` folder.
+## engines
 
-they can have their own subfolder if needed/desired for organization. for example, if a script includes audio files, default data files, or lib (let's call this a "project") it should have its own folder. ie:
-
-```
-dust/scripts/thing
-  thing.lua
-  lib/special.lua
-  audio/noise.aiff
-  data/thing.pset
-  data/thing-01.pset
-```
-
-projects can be nested into subfolders:
+supercollider engines should go inside a `lib/` folder within a script/project. ie:
 
 ```
-dust/scripts/sky/awake
-dust/scripts/sky/mlr
+dust/
+  awake/
+    awake.lua
+    lib/
+      Engine_PolyPerc.sc
 ```
-
-SuperCollider engines can also go anywhere inside a project folder.
 
 # libs
 
-lua files in a `lib` subfolder are "private" and should only be used by the owning script. this is to help prevent future breakage.
+the `lib` folder can also include other lua files that are not directly-run scripts (via the menu SELECT) ie:
 
-within a script, include a private lib this way: `include("special")
+```
+dust/awake/lib/extra.lua
+```
 
-this helper function checks the lib folder of the calling script.
+this can be included in `awake.lua` thusly:
 
-if you want to contribute a lib for shared use, please use the main norns repo: `/norns/lua/user/lib`
+```
+require 'awake/lib/extra`
+```
+
+you can include files from other scripts, though keep in mind they might change over time and break compatibility.
+
+if you want to contribute a core lib for shared use, please consider the main norns repo: `/norns/lua/lib`
 
 
 
@@ -78,24 +84,27 @@ basically if the script is the same name as its enclosing folder, it simplifies 
 
 # sharing
 
+the easiest way is to post the plain text (or zip) to lines in the Library category (tbd). use SFTP (cyberduck/etc) to move files between your laptop and norns.
+
 the existing `dust` repo (community script repo) will be evaluated to ensure everything is 2.0 syntax correct.
 
-the new shared/community repo is https://github.com/monome/we
+the new shared/community repo is https://github.com/monome/we whic requires moderation and approvals/feedback.
 
-`we` requires moderation and approvals/feedback.
+you can also create your own git repo for your script, or many scripts. ie, a repo called `wanderings` where i put a bunch of scripts or a repo called `mlr` that is more of an open invitation for collaboration. inside `dust` you can add your repo. ie:
 
-you can also create your own git repo for your script, or many scripts. ie, a repo called `tehn` where i put a bunch of scripts or a repo called `mlr` that is more of an open invitation for collaboration. inside `dust` you can add your repo.
+```
+cd ~/dust
+git clone https://github.com/monome/we.git
+```
 
-you can simply post the plain text (or zip) to lines in the Library category (tbd)
-
-you can post a gist link **TODO**
+you can also post a gist link TODO
 
 
 # gathering
 
-scripts can be shared many ways.
+scripts can be collected many ways.
 
-1. plain text, ie on lines. just paste them into maiden. works well if script is not a "project" (libs, data, etc)
+1. plain text, ie on lines. just paste them into maiden. works well if script just a single file without libs, data, etc
 2. .zip archive. download to computer. unzip, copy to norns hardware `dust` folder using sftp
 3. you can clone a git project. presently requires ssh. **TODO** use `git pull` to update a specific repo **TODO**
 4. you can clone a gist **TODO**
