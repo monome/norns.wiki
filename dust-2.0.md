@@ -2,26 +2,18 @@
 
 ```
 dust/
-```
-
-scripts go here. ie:
-
-```
-dust/
-  awake/awake.lua
-  mlr/mlr.lua
-  mlr/mlr-mod.lua
-  we/angl.lua
-  we/test/draw.lua
+  audio/
+  data/
+  code/
 ```
 
 ## audio
 
-audio folder is no longer inside `dust/`
 ```
-audio/
-  tape/
-  ...
+dust/
+  audio/
+    tape/
+    ...
 ```
 
 - `tape` is where the tape recordings go, executed from the menu UI
@@ -33,16 +25,33 @@ psets (parameter sets) get saved to a folder `data` inside the script folder. so
 
 it is suggested that other script data gets saved inside this folder.
 
+the folder is auto-created when the script is loaded.
+
+## code
+
+scripts go here. ie:
+
+```
+dust/
+  code/
+    awake/awake.lua
+    mlr/mlr.lua
+    mlr/mlr-mod.lua
+    we/angl.lua
+    we/test/draw.lua
+```
+
 ## engines
 
 supercollider engines should go inside a `lib/` folder within a script/project. ie:
 
 ```
 dust/
-  awake/
-    awake.lua
-    lib/
-      Engine_PolyPerc.sc
+  code/
+    awake/
+      awake.lua
+      lib/
+        Engine_PolyPerc.sc
 ```
 
 # libs
@@ -50,7 +59,7 @@ dust/
 the `lib` folder can also include other lua files that are not directly-run scripts (via the menu SELECT) ie:
 
 ```
-dust/awake/lib/extra.lua
+dust/code/awake/lib/extra.lua
 ```
 
 this can be included in `awake.lua` thusly:
