@@ -132,9 +132,6 @@ o = metro.init{time = 2, count = 10, event = function(x) print(x) end}
 - `metro.alloc()` -> `metro.init()`
 - `m.callback` -> `m.event` (where `m` is metro instance`)
 
-### norns study must be updated!
-
-
 ## devices / vports
 
 - instance methods use colon instead of dot, ie `g.led(...)` -> `g:led(...)`
