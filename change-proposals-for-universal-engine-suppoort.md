@@ -1,4 +1,3 @@
-# Braindump
 ## How crone things work _right now_, basically:
 
 ### C++ based crone process
