@@ -21,6 +21,7 @@
 - forwards a number of messages originally handled in SC to the C++ based crone.
 - answers /crone/ready when it receives a /ready osc message from matron
 - dictates dsp processing in scsynth server process (well, custom engine subclasses do, but anyway)
+- connects C++ crone and SC crone: https://github.com/monome/norns/blob/master/sc/core/Crone.sc#L82-L88
 
 ## Architectural change proposals
 
