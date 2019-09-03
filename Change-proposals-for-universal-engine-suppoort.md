@@ -21,6 +21,7 @@
 - sets up optional pitch envelope possible to use in engines
 - forwards a number of messages originally handled in SC to the C++ based crone.
 - answers /crone/ready when it receives a /ready osc message from matron
+- dictates dsp processing in scsynth server process (well, custom engine subclasses do, but anyway)
 
 ## Architectural change proposals
 
