@@ -1,6 +1,7 @@
-# How crone things work _right now_, basically:
+# Braindump
+## How crone things work _right now_, basically:
 
-## C++ based crone process
+### C++ based crone process
 
 - handles bussing of hardware inputs, outputs and monitor signals and signals to and from loaded SuperCollider-based engine
 - implements tape record to disk
@@ -8,7 +9,7 @@
 - impements the always-available (yet enabled/disabled upon demand) softcut engine
 - TODO: softcut polls?
 
-## SC based crone process...
+### SC based crone process...
 
 - maintains engine metadata (names of all engines), sent to matron upon request via OSC
 - maintains engine command metadata, sent to matron upon request after an engine has been loaded via OSC
@@ -21,9 +22,9 @@
 - forwards a number of messages originally handled in SC to the C++ based crone.
 - answers /crone/ready when it receives a /ready osc message from matron
 
-# Architectural changes suggested (by @antonhornquist) to add support for multiple/arbitrary engine backends is added and clean up things a bit
+## Architectural changes suggested (by @antonhornquist) to add support for multiple/arbitrary engine backends is added and clean up things a bit
 
-## C++ based crone process
+### C++ based crone process
 
 still...
 - handles bussing of hardware inputs, outputs and monitor signals and signals to and from loaded SuperCollider-based engine
@@ -39,7 +40,7 @@ TODO: amp env poll needs to be catered for in some way. TODO: how do softcut pol
 consequence: if amp env is needed in engine, it has to be implemented in the engine
 consequence: if pitch env is required in engine, it has to be implemented in the engine
 
-## Lua engine files are introduced used to
+### Lua engine files are introduced used to
 - maintain engine metadata (names of all engines)
 - maintain engine command metadata
 - maintain engine poll metadata
@@ -50,16 +51,16 @@ complete engine metadata will be read from disk and not sent to matron upon requ
 pros: full engine schema always available
 con: limits dynamic metadata possible to leverage with using OSC
 
-## engines
+### Engines of different kinds / with different backends
 
-- replace the sclang based engines in the current solution.
+- replace sclang based engines in the current solution.
 - adhere to an osc protocol to handle commands and start/stop of polls, as required
 - answers /engine/ready when it receives a /ready osc message from matron
 
-## matron - or some linux service-kind-of-thing (systemd?)
+### Matron - or some linux service-kind-of-thing (systemd?)
 
 - handles loading & freeing engines by providing ways of complete engine setup and teardown on engine load / free based on a number of supported backends
 
-## matron
+### Matron
 
 - forwards the messages for C++ crone backend directly to the C++ process instead of via SC.
