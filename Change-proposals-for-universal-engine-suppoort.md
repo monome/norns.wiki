@@ -68,3 +68,8 @@ con: limits dynamic metadata possible to leverage with using OSC
 ### Matron
 
 - forwards the messages for C++ crone backend directly to the C++ process instead of via SC.
+
+# Links
+
+lua engine metadata details https://gist.github.com/antonhornquist/20253f0489a91a4f3b88497998ca320b
+
