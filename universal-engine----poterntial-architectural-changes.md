@@ -22,7 +22,9 @@
 - forwards a number of messages originally handled in SC to the C++ based crone.
 - answers /crone/ready when it receives a /ready osc message from matron
 
-## Architectural changes suggested (by @antonhornquist) to add support for multiple/arbitrary engine backends is added and clean up things a bit
+## Architectural change proposals
+
+Suggestions by @antonhornquist when adding support for multiple/arbitrary engine backends is added and clean up things a bit
 
 ### C++ based crone process
 
