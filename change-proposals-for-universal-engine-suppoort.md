@@ -68,7 +68,13 @@ con: limits dynamic metadata possible to leverage with using OSC
 
 - forwards the messages for C++ crone backend directly to the C++ process instead of via SC.
 
-# Links
+## Other stuff
+
+### Install step / resources
+
+Adopting some kind of install step when ie. adding engines to include custom ugens or classes was discussed on slack. One way to work around this would be to make sclang extension dir dynamic (as in a field in the lua engine metadata file) and set this as part of the process of selecting / booting a new engine.
+
+## Links
 
 universal engine things https://github.com/monome/norns/wiki/universal-engine-approach
 
