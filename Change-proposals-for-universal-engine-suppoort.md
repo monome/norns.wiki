@@ -39,8 +39,7 @@ but also...
 
 TODO: amp env poll needs to be catered for in some way. TODO: how do softcut polls work, can the same way be utilized for amp env?
 
-consequence: if amp env is needed in engine, it has to be implemented in the engine
-consequence: if pitch env is required in engine, it has to be implemented in the engine
+consequences: if amp or pitch env is needed in an engine, it has to be implemented in the engine
 
 ### Lua engine files are introduced used to
 - maintain engine metadata (names of all engines)
