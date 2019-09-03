@@ -41,11 +41,12 @@ TODO: amp env poll needs to be catered for in some way. TODO: how do softcut pol
 
 consequences: if amp or pitch env is needed in an engine, it has to be implemented in the engine
 
-### .lua engine metadata files are introduced used to
+### .lua engine metadata files are introduced to
 - maintain engine metadata (names of all engines)
 - maintain engine command metadata
 - maintain engine poll metadata
 - maintain engine backend and configuration settings required to spawn engines
+- possibly: maintain lua utility functions automatically loaded on engine load
 
 complete engine metadata will be read from disk and not sent to matron upon request via OSC
 
