@@ -51,6 +51,7 @@ consequences: if amp or pitch env is needed in an engine, it has to be implement
 complete engine metadata will be read from disk and not sent to matron upon request via OSC
 
 pros: full engine schema always available
+
 con: limits dynamic metadata possible to leverage with using OSC
 
 ### Engines of different kinds / with different backends
