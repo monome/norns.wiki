@@ -64,10 +64,12 @@ con: limits dynamic metadata possible to leverage with using OSC
 ### Matron - or some linux service-kind-of-thing (systemd?)
 
 - handles loading & freeing engines by providing ways of complete engine setup and teardown on engine load / free based on a number of supported backends
+- connects engine jack clients
 
 ### Matron
 
 - forwards the messages for C++ crone backend directly to the C++ process instead of via SC.
+- connects core always-running jack clients(?)
 
 ## Other stuff
 
