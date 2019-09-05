@@ -67,7 +67,33 @@ guts: passes (already spawned) audiocontext, holds dicts for commands and polls,
 
 `CronePoll`
 
+```
+		if(type == \value, {
+			oscPath = '/poll/value';
+		}, {
+			oscPath = '/poll/data';
+		});
+		
+		callback = {
+			var val = function.value;
+			//postln(val);
+			this.value = val; 
+			this.sendValue();
+		};
+		
+		if(periodic, {
+			task = Task { inf.do {
+				//postln("poll task callback...");
+				callback.value;
+				period.wait;
+			}};
+
+		});
+```
+
 `CronePollRegistry`
+
+might be possible to remove
 
 ### CroneTester.sc
 
