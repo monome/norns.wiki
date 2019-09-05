@@ -76,6 +76,8 @@ not sure if there is any motivation to keep these.
 
 ### CroneEffects.sc
 
+to be removed.
+
 ### CroneEngine.sc
 
 ### CronePoll.sc
