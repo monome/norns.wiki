@@ -14,7 +14,7 @@
 
 `*setEngine`
 
-`*startPoll`
+`*startPoll` - "start a thread to continuously send a named report with a given interval"
 
 `*stopPoll`
 
