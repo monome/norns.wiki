@@ -1,6 +1,80 @@
-## CroneAudioContext
+## Crone* source files
+
+### Crone.sc
+
+`Crone`
+
+`*initClass`
+
+`*runShellCommand` - probably remove, i don't think shell commands will be executed
+
+`*startBoot`
+
+`*finishBoot`
+
+`*setEngine`
+
+`*startPoll`
+
+`*stopPoll`
+
+`*setPollTime`
+
+`*requestPollValue`
+
+`*reportEngines` - replace with metadata in lua files
+
+`*reportCommands` - replace with metadata in lua files
+
+`*reportPolls` - replace with metadata in lua files
+
+`*initOscRx`
+
+
+
+```
+	classvar <>bootOnInit = true;
+	// the audio server
+	classvar <>server;
+	// current CroneEngine subclass instance
+	classvar <>engine;
+	// available OSC functions
+	classvar <>oscfunc;
+	// address of remote client
+	classvar <>remoteAddr;
+	// port for sending OSC to matron
+	classvar <>txPort = 8888;
+	// server port
+	classvar <>serverPort = 57122;
+	// a CroneAudioContext
+	classvar <>context;
+	// boot completion flag
+	classvar complete = 0;
+
+	classvar useRemoteServer = false;
+
+	classvar <croneAddr;
+```
+
+
+### CroneAudioContext.sc
+
 CroneAudioContext can probably be removed altogether, since a lot of dsp done in sc today (amp, pitch) is moved elsewhere, and there will IMO be no core requirements for groups.
 Input/output busses for SC to become the busses to read/write signals to.
+
+### CroneDefs.sc
+
+### CroneEffects.sc
+
+### CroneEngine.sc
+
+### CronePoll.sc
+
+`CronePoll`
+
+`CronePollRegistry`
+
+### CroneTester.sc
 
 ## Commands and polls
 Instead of addCommand and addPoll, I'd suggest to approach this with sending back funcs and metadata from scd files as arrays (if possible).
