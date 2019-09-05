@@ -78,6 +78,16 @@ con: limits dynamic metadata possible to leverage with using OSC
 
 Adopting some kind of install step when ie. adding engines to include custom ugens or classes was discussed on slack. One way to work around this would be to make sclang extension dir dynamic (as in a field in the lua engine metadata file) and set this as part of the process of selecting / booting a new engine.
 
+### Challenges / Implications
+
+- Time for changing scripts (and thus, engines) may be longer - at least if we’re to restart processes all the time.
+- On the interpreted scd engines approach
+-- Interpreted sclang performance vs compiled sclang performance (on desktop IMO this is a non-issue but on the rpi it might be wise to do some tests)
+-- Interpreted sclang code is a bit harder to debug than class based sc code (we can give some tips here).
+-- Migration of existing class based engines.
+-- Engine backwards compatibility may get broken, though there are not that many engines yet.
+-- CroneGenEngine which generates engines from a SynthDef, needs to be rewritten. I'm already rewriting this, so it's not a big deal. Migration of the few CroneGenEngines engines will be simple. (outline somewhere how a 3.0 cronegenengine may look)
+
 ## Links
 
 universal engine things https://github.com/monome/norns/wiki/universal-engine-approach
