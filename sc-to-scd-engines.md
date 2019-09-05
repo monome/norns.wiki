@@ -18,3 +18,13 @@ How will a genengine in 3.0 look like?
 CroneGenEngine to be rewritten as a core class for scd style engines - this is already in the works as I’m rewriting it. 
 
 Or I'll just make a .scd library of this and have it non-core.
+
+## SC->SCD Examples for discussion (initial idea from a while back)
+
+Glut
+https://gist.github.com/antonhornquist/7f4bb521e0eafa5ee4a180d07afe5db6
+
+Ack
+https://gist.github.com/antonhornquist/342acda2c9eae9ff5bf6dfb3d8bc0f39
+
+## SC->SCD Examples (new, using dictionaries for commands and polls)
