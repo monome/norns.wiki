@@ -94,6 +94,8 @@ guts: passes (already spawned) audiocontext, holds dicts for commands and polls,
 
 ### CroneTester.sc
 
+remove
+
 ## Commands and polls
 Instead of addCommand and addPoll, I'd suggest to approach this with sending back funcs and metadata from scd files as arrays (if possible).
 
