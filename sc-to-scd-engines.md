@@ -62,6 +62,12 @@
 CroneAudioContext can probably be removed altogether, since a lot of dsp done in sc today (amp, pitch) is moved elsewhere, and there will IMO be no core requirements for groups.
 Input/output busses for SC to become the busses to read/write signals to.
 
+`initPolls`
+
+cpu_peak and cpu_avg - are these polls used?
+
+amp_* and pitch_* polls can be ignored, since amp and pitch will not be part of engine
+
 ### CroneDefs.sc
 
 ### CroneEffects.sc
