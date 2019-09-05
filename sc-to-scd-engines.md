@@ -82,6 +82,8 @@ to be removed.
 
 `CroneEngine` - refactor relevant stuff to new framework code
 
+guts: passes (already spawned) audiocontext, holds dicts for commands and polls, handlers for allocating and freeing resources.
+
 `Engine_None` - can be removed (?)
 
 ### CronePoll.sc
