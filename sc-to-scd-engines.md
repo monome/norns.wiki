@@ -70,6 +70,10 @@ amp_* and pitch_* polls can be ignored, since amp and pitch will not be part of 
 
 ### CroneDefs.sc
 
+"utility class to load synthdefs required by crone engines. engines could of course define their own defs, this is for shared functionality."
+
+not sure if there is any motivation to keep these.
+
 ### CroneEffects.sc
 
 ### CroneEngine.sc
