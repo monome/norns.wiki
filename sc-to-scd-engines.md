@@ -30,32 +30,8 @@
 
 `*initOscRx`
 
-
-
-```
-	classvar <>bootOnInit = true;
-	// the audio server
-	classvar <>server;
-	// current CroneEngine subclass instance
-	classvar <>engine;
-	// available OSC functions
-	classvar <>oscfunc;
-	// address of remote client
-	classvar <>remoteAddr;
-	// port for sending OSC to matron
-	classvar <>txPort = 8888;
-	// server port
-	classvar <>serverPort = 57122;
-	// a CroneAudioContext
-	classvar <>context;
-	// boot completion flag
-	classvar complete = 0;
-
-	classvar useRemoteServer = false;
-
-	classvar <croneAddr;
-```
-
+OSC rx address can be set with `sclang` `-u` command line arg.
+Hard code matron response address?
 
 ### CroneAudioContext.sc
 
