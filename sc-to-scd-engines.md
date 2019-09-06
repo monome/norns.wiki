@@ -1,3 +1,21 @@
+## Commands
+
+Commands are registered in engines to handle command invocations from matron via OSC message `/command/[commandname] [arg1] [arg2] ... [argn]`. Commands have a format tag.
+
+Commands are optional.
+
+## Polls
+
+Polls are registered in SC engines to handle polling of values from engine to matron. Polls are either periodic or aperiodic. Periodic polls are scheduled to recurringly send back values given a particular time period. By default, polls are periodic.
+
+Matron (scripts) explicitly has to start polls by issuing OSC message `/poll/start [pollindex]`. (TODO: what about aperiodic polls? they're not started this way)
+
+Matron (scripts) stop polls by issuing OSC message `/poll/stop [pollindex]`. (TODO: aperiodic polls)
+
+Polls are optional.
+
+Implementation details: Poll values are currently cached SC-side.
+
 ## Crone* source files
 
 ### Crone.sc
