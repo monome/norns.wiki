@@ -86,6 +86,7 @@ Adopting some kind of install step when ie. adding engines to include custom uge
   - Migration of existing class based engines.
   - Engine backwards compatibility may get broken, though there are not that many engines yet.
   - CroneGenEngine which generates engines from a SynthDef, needs to be rewritten. I'm already rewriting this, so it's not a big deal. Migration of the few CroneGenEngines engines will be simple. (outline somewhere how a 3.0 cronegenengine may look)
+- Error reporting, Failures, Monitoring, Logging (this is not my area of expertise, especially not on linux)
 
 ## Links
 
