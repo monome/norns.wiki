@@ -124,4 +124,4 @@ https://gist.github.com/antonhornquist/7f4bb521e0eafa5ee4a180d07afe5db6
 Ack
 https://gist.github.com/antonhornquist/342acda2c9eae9ff5bf6dfb3d8bc0f39
 
-## SC->SCD Examples (new, using dictionaries for commands and polls)
+## SC->SCD Examples (new, using arrays instead of method invocations for registering commands and polls)
