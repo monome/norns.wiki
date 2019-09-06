@@ -73,6 +73,10 @@ con: limits dynamic metadata possible to leverage with using OSC
 
 ## Other stuff
 
+### Outstanding issues
+
+- How to handle lua metadata files with engines of the same name gracefully?
+
 ### Install step / resources
 
 Adopting some kind of install step when ie. adding engines to include custom ugens or classes was discussed on slack. One way to work around this would be to make sclang extension dir dynamic (as in a field in the lua engine metadata file) and set this as part of the process of selecting / booting a new engine.
