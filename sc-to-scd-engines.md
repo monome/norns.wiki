@@ -118,10 +118,14 @@ Or I'll just make a .scd library of this and have it non-core.
 
 ## SC->SCD Examples for discussion (initial idea from a while back)
 
-Glut
-https://gist.github.com/antonhornquist/7f4bb521e0eafa5ee4a180d07afe5db6
+Glut: https://gist.github.com/antonhornquist/7f4bb521e0eafa5ee4a180d07afe5db6
 
-Ack
-https://gist.github.com/antonhornquist/342acda2c9eae9ff5bf6dfb3d8bc0f39
+Ack: https://gist.github.com/antonhornquist/342acda2c9eae9ff5bf6dfb3d8bc0f39
 
 ## SC->SCD Examples (new, using arrays instead of method invocations for registering commands and polls)
+
+Glut: https://gist.github.com/antonhornquist/5b405f53afdc111a0217db6a4de84af4
+
+## SC->SCD Examples (new, using NornsCmddefs and NornsPolldefs instead of method invocations for registering commands and polls)
+
+Glut: 
