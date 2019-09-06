@@ -127,7 +127,9 @@ might be possible to remove
 
 remove
 
-## Commands and polls
+## Commands and polls, going forward (3.0)
+
+### Alternative 1
 Instead of addCommand and addPoll, I'd suggest to approach this with sending back funcs and metadata from scd files as arrays (if possible).
 
 Each command to be returned as associations of name -> (format: str, handler: func) associations, possibly extended with an optional descriptive name, and an array of controlspecs(?). the latter can be used in lua engine metadata generation. 
@@ -135,7 +137,12 @@ Polls also to be returned as associations of name -> (handler: func)
 
 These events are good injection points for other stuff like docstrings...
 
-(TODO: write new examples to exemplify this)
+### Alternative 2
+Introduce NornsCmddef and NornsPolldef for registering commands and polls, respectively, akin to how OSCdef and MIDIdef works in vanilla SC. This is probably my preferred alternative.
+
+Behind the scenes a NornsCmddef would setup an OSC handler as necessary, and could also unpack OSC messages for a nicer callback func argument list.
+
+Behind the scenes a NornsPolldef would setup OSC handlers for `/poll/start`, `/poll/stop`, `/poll/request/value`,  `/poll/time` as necessary, and handle caching of values.
 
 ## CroneGenEngine
 How will a genengine in 3.0 look like?
