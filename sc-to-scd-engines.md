@@ -4,6 +4,8 @@ Commands are registered in engines to handle command invocations from matron via
 
 Commands are optional.
 
+This will be easy to implement in other backends (ie. Pd).
+
 ## Polls
 
 Polls are registered in SC engines to handle polling of values from engine to matron. Polls are either periodic or aperiodic. Periodic polls are scheduled to recurringly send back values given a particular time period. By default, polls are periodic.
@@ -12,9 +14,17 @@ Matron (scripts) explicitly has to start polls by issuing OSC message `/poll/sta
 
 Matron (scripts) stop polls by issuing OSC message `/poll/stop [pollindex]`. (TODO: aperiodic polls)
 
+Matron (scripts) can change poll time via OSC message `/poll/time [pollindex] [timeperiod]`.
+
+Matron (scripts) can explicitly request the current value of a poll via OSC message `/poll/request/value [pollindex]`.
+
 Polls are optional.
 
 Implementation details: Poll values are currently cached SC-side.
+
+TODO: going forward I would suggest to use poll names rather than indexes in the interface (like commands).
+
+This will be reasonably easy to implement in other backends (ie. Pd).
 
 ## Crone* source files
 
