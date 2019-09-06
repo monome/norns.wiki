@@ -144,6 +144,8 @@ Behind the scenes a NornsCmddef would setup an OSC handler as necessary, and cou
 
 Behind the scenes a NornsPolldef would setup OSC handlers for `/poll/start`, `/poll/stop`, `/poll/request/value`,  `/poll/time` as necessary, and handle caching of values.
 
+I've done something similar in https://github.com/antonhornquist/SerialOSCClient-sc
+
 ## CroneGenEngine
 How will a genengine in 3.0 look like?
 
@@ -163,4 +165,4 @@ Glut: https://gist.github.com/antonhornquist/5b405f53afdc111a0217db6a4de84af4
 
 ## SC->SCD Examples (new, using NornsCmddefs and NornsPolldefs instead of method invocations for registering commands and polls)
 
-Glut: 
+Glut: https://gist.github.com/antonhornquist/b3f0de19fecbeb873745df4023108a07
