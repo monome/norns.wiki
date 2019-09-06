@@ -6,7 +6,8 @@
 - implements tape record to disk
 - implements tape playback from disk
 - impements the always-available (yet enabled/disabled upon demand) softcut engine
-- TODO: softcut polls?
+- provides softcut voice position via polls: 
+- provides coarse ADC and DAC levels for VU, via polls (https://github.com/monome/norns/blob/master/crone/src/MixerClient.cpp#L65
 
 ### SC based crone process...
 
@@ -16,7 +17,7 @@
 - maintains crone none-engine poll metadata (amp, pitch)
 - handles loading & freeing engines
 - starts and stops registered engine and non-engine (amp, pitch) polls
-- sets up amp envelope used for displaying levels in the norns matron UI, also possible to use in engines
+- sets up amp envelope used in engines
 - sets up optional pitch envelope possible to use in engines
 - forwards a number of messages originally handled in SC to the C++ based crone.
 - answers /crone/ready when it receives a /ready osc message from matron
@@ -34,14 +35,12 @@ still...
 - handles bussing of hardware inputs, outputs and monitor signals and signals to and from loaded SuperCollider-based engine
 - implements tape record to disk
 - implements tape playback from disk
-- impements the always-available (yet enabled/disabled upon demand) softcut engine
+- implements the always-available (yet enabled/disabled upon demand) softcut engine
+- implements VU and softcut phase polls
 
 but also...
-- implements an amp envelope for used for displaying levels in the norns matron UI
-
-TODO: amp env poll needs to be catered for in some way. TODO: how do softcut polls work, can the same way be utilized for amp env?
-
-consequences: if amp or pitch env is needed in an engine, it has to be implemented in the engine
+- implements higher-resolution amp env polls
+- implements pitch polls 
 
 ### .lua engine metadata files are introduced to
 - maintain engine metadata (names of all engines)
