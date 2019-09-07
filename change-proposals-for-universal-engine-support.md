@@ -83,6 +83,14 @@ if commands are used the `commands` field contains a table of commands in the fo
 
 if polls are used the `polls` field contains a table of polls in the form of: `{ name="[poll_name]" (, type="[value|data]", periodic=true|false) }`, ie. `{ name="phase_1" }`. Defaults for optional fields are type = "value" and periodic=true. TODO: here metadata could potentially be extended with `display_name`, `docstring`... i dunno.
 
+### Lua utility methods in metadata file?
+
+The lua metadata file is (IMO) a good placeholder for utility libraries, like the ones currently used for adding parameters to the global `params` table. A top level `lib` field could hold a table with these utilities, and they could be loaded and injected automatically in the script environment. This way, there's no longer a requirement for a script to require a lua file for the utilities (which posed problems due to paths having to be regulated).
+
+For example, see:
+
+https://gist.github.com/antonhornquist/b2d76b753e51b27798ca5b348e30a42d#file-engine_ack-lua
+
 ### SuperCollider engines
 
 `kind` = "sc"
