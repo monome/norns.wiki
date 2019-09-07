@@ -73,6 +73,14 @@ con: limits dynamic metadata possible to leverage with using OSC
 
 ## Lua engine metadata requirements
 
+Lua engine metadata is required to include a `kind` field which determines what engine backend to use. It is also required to contain backend specific configuration information (such as "path to main source file or executable" and any environment specific stuff) in a `config` field.
+
+In addition to this:
+
+if commands are used the `commands` field contains a table of commands in the form of: `{ name="[command_name]", format="[tag]" }`, ie. `{ name="gate", format="ii" }`. TODO: here metadata could potentially be extended with `display_name`, `docstring`, `controlspec`, i dunno.
+
+if polls are used the `polls` field contains a table of polls in the form of: `{ name="[poll_name]" (, type="[value|data]", periodic=true|false) }`, ie. `{ name="phase_1" }`. Defaults for optional fields are type = "value" and periodic=true. TODO: here metadata could potentially be extended with `display_name`, `docstring`... i dunno.
+
 ### SuperCollider engines
 
 `config` required to include `source` field which should consist of a string designating a path to the main scd file. The path is assumed to be relative to the engine metadata file so it does not matter where the engine folder is put in the file system.
@@ -130,7 +138,9 @@ end
 return glut
 ```
 
-## Pd backend
+after successfully booting and loading engine, required jack connections for the engine stereo ins and outs needs to be set up (this is not handled in SC anymore).
+
+### Pd engines
 
 ## Other stuff
 
