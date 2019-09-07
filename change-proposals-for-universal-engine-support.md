@@ -75,7 +75,7 @@ con: limits dynamic metadata possible to leverage using OSC
 
 ### Lua engine metadata requirements
 
-Lua engine metadata is required to include a `kind` field which determines what engine backend to use. It is also required to contain backend specific configuration information (such as "path to main source file or executable" and any environment specific stuff) in a `config` field.
+Lua engine metadata file consists of lua code that returns a table that is required to include a `kind` field which determines what engine backend to use. It is also required to contain backend specific configuration information (such as "path to main source file or executable" and any environment specific stuff) in a `config` field.
 
 In addition to this:
 
@@ -155,11 +155,17 @@ after successfully booting and loading engine, required jack connections for the
 
 `config` optionally to include a `include_paths` field which should consist of a table of strings designating paths to a folder containing pd patches or externals (as above, the paths are assumed to be relative to the engine metadata file).
 
+`config` optionally to include a `libs` field which should consist of a table of strings designating paths to shared libraries for pd (as above, the paths are assumed to be relative to the engine metadata file).
+
 `pd` to get started as from the command line with the pd file as its `[file]` argument, with the `-nogui` flag and any other required flags to make sure jack is used.
 
 each path in `include_paths` in lua engine metadata is added expanded as absolute path with argument `-path [/absolute/path/to/include_path]` to the `pd` argument list.
 
+each path in `libs` in lua engine metadata is added expanded as absolute path with argument `-lib [/absolute/path/to/lib]` to the `pd` argument list.
+
 ie.:
+
+Simple engine:
 
 ``` lua
 return {
@@ -183,7 +189,7 @@ return {
 
 ### Install step / resources
 
-Adopting some kind of install step when ie. adding engines to include custom ugens or classes was discussed on slack. One way to work around this would be to make sclang extension dir dynamic (as in a field in the lua engine metadata file) and set this as part of the process of selecting / booting a new engine.
+Adopting some kind of install step when ie. adding engines to include custom ugens or classes was discussed on slack. One way to work around this would be to make sclang extension dir dynamic (as in a field in the lua engine metadata file) and set this as part of the process of selecting / booting a new engine. NEW: see `include_paths` for sc engines above.
 
 ### Challenges / Implications
 
@@ -195,6 +201,11 @@ Adopting some kind of install step when ie. adding engines to include custom uge
   - Engine backwards compatibility may get broken, though there are not that many engines yet.
   - CroneGenEngine which generates engines from a SynthDef, needs to be rewritten. I'm already rewriting this, so it's not a big deal. Migration of the few CroneGenEngines engines will be simple. (outline somewhere how a 3.0 cronegenengine may look)
 - Error reporting, Failures, Monitoring, Logging (this is not my area of expertise, especially not on linux)
+
+## Multiple engine support
+
+- Would - I guess - require engines at least to have their own osc receive port, set externally in some way (by the process launching the engine based on lua metadata).
+- Would need more UI / script / arcitecture design
 
 ## Links
 
