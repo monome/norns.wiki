@@ -53,7 +53,7 @@ complete engine metadata will be read from disk and not sent to matron upon requ
 
 pros: full engine schema always available
 
-con: limits dynamic metadata possible to leverage with using OSC
+con: limits dynamic metadata possible to leverage using OSC
 
 ### Engines of different kinds / with different backends
 
@@ -71,7 +71,9 @@ con: limits dynamic metadata possible to leverage with using OSC
 - forwards the messages for C++ crone backend directly to the C++ process instead of via SC.
 - connects core always-running jack clients(?)
 
-## Lua engine metadata requirements
+## Engine backend ideas
+
+### Lua engine metadata requirements
 
 Lua engine metadata is required to include a `kind` field which determines what engine backend to use. It is also required to contain backend specific configuration information (such as "path to main source file or executable" and any environment specific stuff) in a `config` field.
 
@@ -82,6 +84,8 @@ if commands are used the `commands` field contains a table of commands in the fo
 if polls are used the `polls` field contains a table of polls in the form of: `{ name="[poll_name]" (, type="[value|data]", periodic=true|false) }`, ie. `{ name="phase_1" }`. Defaults for optional fields are type = "value" and periodic=true. TODO: here metadata could potentially be extended with `display_name`, `docstring`... i dunno.
 
 ### SuperCollider engines
+
+`kind` = "sc"
 
 `config` required to include `source` field which should consist of a string designating a path to the main scd file. The path is assumed to be relative to the engine metadata file so it does not matter where the engine folder is put in the file system.
 
@@ -141,6 +145,26 @@ return glut
 after successfully booting and loading engine, required jack connections for the engine stereo ins and outs needs to be set up (this is not handled in SC anymore).
 
 ### Pd engines
+
+`kind` = "pd"
+
+`config` required to include `path` field which should consist of a string designating a path to the main pd file. The path is assumed to be relative to the engine metadata file so it does not matter where the engine folder is put in the file system.
+
+`config` optionally to include a `include_path` field which should consist of a string designating a path to a folder containing SC class files or ugens (as above, the path is assumed to be relative to the engine metadata file).
+
+``` lua
+return {
+  name = "testsine_pd",
+  commands = {
+    { name="amp", format="f" },
+    { name="hz", format="f" },
+  },
+  kind = "pd",
+  config = {
+    patch="relative/path/to/testsine.pd"
+  }
+}
+```
 
 ## Other stuff
 
