@@ -71,6 +71,67 @@ con: limits dynamic metadata possible to leverage with using OSC
 - forwards the messages for C++ crone backend directly to the C++ process instead of via SC.
 - connects core always-running jack clients(?)
 
+## Lua engine metadata requirements
+
+### SuperCollider engines
+
+`config` required to include `source` field which should consist of a string designating a path to the main scd file. The path is assumed to be relative to the engine metadata file so it does not matter where the engine folder is put in the file system.
+
+`config` optionally to include a `include_path` field which should consist of a string designating a path to a folder containing SC class files or ugens (as above, the path is assumed to be relative to the engine metadata file).
+
+`config` optionally to include a `runtime_directory` field which should consist of a string designating a path to a folder which will be set as sclang's runtime directory (as above, the path is assumed to be relative to the engine metadata file). (TODO: not sure on this, whether it's needed, since `thisProcess.nowExecutingPath` might serve the same purpose...)
+
+`sclang` to get started as from the command line with the scd file as its argument `[file]` argument.
+
+if `config` includes an `include_path` field a norns specific `norns_conf.yaml` language configuration file (akin to sclang_conf.yaml) will be created (overwritten, if it already exists) in a temporary folder somewhere, with the include_path expanded to an absolute path added as the sole path in the list of `includePaths`. `sclang` will then get started with the `-l /path/to/norns_conf.yaml` option.
+
+ie:
+
+norns_conf.yaml
+
+``` yaml
+includePaths:
+    -   [the lua engine metadata file include_path]
+```
+
+if `config` includes a `runtime_directory` `sclang` will then get started with the `-d /path/to/runtime_directory` option.
+
+Example (glut):
+
+``` lua
+local NVOICES = 7
+
+local glut = {
+  name = "glut",
+  commands = {
+    { name="gate", format="ii" },
+    { name="speed", format="if" },
+    { name="jitter", format="if" },
+    { name="size", format="if" },
+    { name="density", format="if" },
+    { name="pitch", format="if" },
+    { name="spread", format="if" },
+    { name="volume", format="if" },
+    { name="envscale", format="if" }
+  },
+  kind="sc",
+  config = {
+    source="relative/path/to/engine_glut.scd"
+  }
+}
+
+glut.polls = {}
+
+for voicenum=1,NVOICES do
+  table.insert(glut.polls, { name="phase_"..voicenum })
+  table.insert(glut.polls, { name="level_"..voicenum })
+end
+
+return glut
+```
+
+## Pd backend
+
 ## Other stuff
 
 ### Outstanding issues
