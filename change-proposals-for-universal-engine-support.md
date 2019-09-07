@@ -91,7 +91,7 @@ if polls are used the `polls` field contains a table of polls in the form of: `{
 
 `sclang` to get started as from the command line with the scd file as its argument `[file]` argument.
 
-if `config` includes an `include_path` field a norns specific `norns_conf.yaml` language configuration file (akin to sclang_conf.yaml) will be created (overwritten, if it already exists) in a temporary folder somewhere, with the include_path expanded to an absolute path added as the sole path in the list of `includePaths`. `sclang` will then get started with the `-l /path/to/norns_conf.yaml` option.
+if `config` includes an `include_path` field a norns specific `norns_conf.yaml` language configuration file (akin to sclang_conf.yaml) will be created (overwritten, if it already exists) in a temporary folder somewhere, with the include_path expanded to an absolute path added as the sole path in the list of `includePaths`. `sclang` will then get started with the `-l /path/to/norns_conf.yaml` option. TODO: if omitted, write empty `norns_conf.yaml` for clarity (to not load arbitrary `sclang_conf.yaml` weirdness)?
 
 ie:
 
@@ -102,7 +102,7 @@ includePaths:
     -   [/absolute/path/to/engine/include_path]
 ```
 
-if `config` includes a `runtime_directory` `sclang` will then get started with the `-d [/absolute/path/to/runtime_directory]` option.
+if `config` includes a `runtime_directory` `sclang` will then get started with the `-d [/absolute/path/to/runtime_directory]` option. TODO: if omitted, default this to the folder where main scd script resides?
 
 Example (glut):
 
