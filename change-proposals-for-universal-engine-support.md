@@ -89,13 +89,13 @@ if polls are used the `polls` field contains a table of polls in the form of: `{
 
 `config` required to include `source` field which should consist of a string designating a path to the main scd file. The path is assumed to be relative to the engine metadata file so it does not matter where the engine folder is put in the file system.
 
-`config` optionally to include a `include_path` field which should consist of a string designating a path to a folder containing SC class files or ugens (as above, the path is assumed to be relative to the engine metadata file).
+`config` optionally to include a `include_paths` field which should consist of a table of strings designating paths to a folder containing SC class files or ugens (as above, the paths are assumed to be relative to the engine metadata file).
 
 `config` optionally to include a `runtime_directory` field which should consist of a string designating a path to a folder which will be set as sclang's runtime directory (as above, the path is assumed to be relative to the engine metadata file). (TODO: not sure on this, whether it's needed, since `thisProcess.nowExecutingPath` might serve the same purpose...)
 
-`sclang` to get started as from the command line with the scd file as its argument `[file]` argument.
+`sclang` to get started as from the command line with the scd file as its `[file]` argument.
 
-if `config` includes an `include_path` field a norns specific `norns_conf.yaml` language configuration file (akin to sclang_conf.yaml) will be created (overwritten, if it already exists) in a temporary folder somewhere, with the include_path expanded to an absolute path added as the sole path in the list of `includePaths`. `sclang` will then get started with the `-l /path/to/norns_conf.yaml` option. TODO: if omitted, write empty `norns_conf.yaml` for clarity (to not load arbitrary `sclang_conf.yaml` weirdness)?
+if `config` includes an `include_paths` field a norns specific `norns_conf.yaml` language configuration file (akin to sclang_conf.yaml) will be created (overwritten, if it already exists) in a temporary folder somewhere, with the include_paths expanded to an absolute paths added as the paths in the YAML file list of `includePaths`. `sclang` will then get started with the `-l /path/to/norns_conf.yaml` option. TODO: if omitted, write empty `norns_conf.yaml` for clarity (to make sure no arbitrary `sclang_conf.yaml` weirdness is used)?
 
 ie:
 
@@ -103,7 +103,10 @@ norns_conf.yaml
 
 ``` yaml
 includePaths:
-    -   [/absolute/path/to/engine/include_path]
+    - [/absolute/path/to/engine/include_path_1]
+    - [/absolute/path/to/engine/include_path_2]
+    ...
+    - [/absolute/path/to/engine/include_path_n]
 ```
 
 if `config` includes a `runtime_directory` `sclang` will then get started with the `-d [/absolute/path/to/runtime_directory]` option. TODO: if omitted, default this to the folder where main scd script resides?
@@ -150,7 +153,13 @@ after successfully booting and loading engine, required jack connections for the
 
 `config` required to include `path` field which should consist of a string designating a path to the main pd file. The path is assumed to be relative to the engine metadata file so it does not matter where the engine folder is put in the file system.
 
-`config` optionally to include a `include_path` field which should consist of a string designating a path to a folder containing SC class files or ugens (as above, the path is assumed to be relative to the engine metadata file).
+`config` optionally to include a `include_paths` field which should consist of a table of strings designating paths to a folder containing pd patches or externals (as above, the paths are assumed to be relative to the engine metadata file).
+
+`pd` to get started as from the command line with the pd file as its `[file]` argument, with the `-nogui` flag and any other required flags to make sure jack is used.
+
+each path in `include_paths` in lua engine metadata is added expanded as absolute path with argument `-path [/absolute/path/to/include_path]` to the `pd` argument list.
+
+ie.:
 
 ``` lua
 return {
