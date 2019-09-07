@@ -99,10 +99,10 @@ norns_conf.yaml
 
 ``` yaml
 includePaths:
-    -   [the lua engine metadata file include_path]
+    -   [/absolute/path/to/engine/include_path]
 ```
 
-if `config` includes a `runtime_directory` `sclang` will then get started with the `-d /path/to/runtime_directory` option.
+if `config` includes a `runtime_directory` `sclang` will then get started with the `-d [/absolute/path/to/runtime_directory]` option.
 
 Example (glut):
 
