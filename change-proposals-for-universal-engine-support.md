@@ -5,7 +5,7 @@
 - handles bussing of hardware inputs, outputs and monitor signals and signals to and from loaded SuperCollider-based engine
 - implements tape record to disk
 - implements tape playback from disk
-- impements the always-available (yet enabled/disabled upon demand) softcut engine
+- implements the always-available (yet enabled/disabled upon demand) softcut engine
 - provides softcut voice position via polls: 
 - provides coarse ADC and DAC levels for VU, via polls (https://github.com/monome/norns/blob/master/crone/src/MixerClient.cpp#L65
 
