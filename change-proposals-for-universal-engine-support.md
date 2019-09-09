@@ -212,8 +212,9 @@ Adopting some kind of install step when ie. adding engines to include custom uge
 
 ## Multiple engine support
 
-- Would - I guess - require engines at least to have their own osc receive port, set externally in some way (by the process launching the engine based on lua metadata).
-- Would need more UI / script / arcitecture design
+- ... would - I guess - require engines at least to have their own osc receive port, set externally in some way (by the process launching the engine based on lua metadata).
+- ... would need more UI / script / arcitecture design
+- SC: it might be incompatible to run multiple engines in one sclang process if includePaths for classes / ugens  are used. then class duplication errors may pop up.
 
 ## Links
 
