@@ -193,7 +193,7 @@ return {
 
 ### Outstanding issues
 
-- How to handle lua metadata files with engines of the same name gracefully?
+- How to handle lua metadata files with engines having the same engine name gracefully?
 
 ### Install step / resources
 
