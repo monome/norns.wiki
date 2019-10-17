@@ -105,6 +105,8 @@ https://gist.github.com/antonhornquist/b2d76b753e51b27798ca5b348e30a42d#file-eng
 
 if `config` includes an `include_paths` field a norns specific `norns_conf.yaml` language configuration file (akin to sclang_conf.yaml) will be created (overwritten, if it already exists) in a temporary folder somewhere, with the include_paths expanded to an absolute paths added as the paths in the YAML file list of `includePaths`. `sclang` will then get started with the `-l /path/to/norns_conf.yaml` option. TODO: if omitted, write empty `norns_conf.yaml` for clarity (to make sure no arbitrary `sclang_conf.yaml` weirdness is used)?
 
+2019-10-17: decide how to handle base sc classes. either in regular SuperCollider extensions directory, or - if a custom one like today is used - always write a `norns_conf.yaml` and include the custom base sc class dir in there.
+
 ie:
 
 norns_conf.yaml
@@ -188,6 +190,8 @@ return {
   }
 }
 ```
+
+2019-10-17: if base pd abstractions, patches or libs are to be delivered with norns, they can also automatically get included with always appended `-path` and `-lib` arguments.
 
 ## Other stuff
 
