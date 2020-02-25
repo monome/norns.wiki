@@ -1,4 +1,4 @@
-**norns** is an open source, scriptable, linux-based audio processing device developed by [monome](monome.org).
+**norns** is an open source, scriptable, linux-based audio processing device developed by monome.
 
 this is the main repository for developing application functionality.
 
