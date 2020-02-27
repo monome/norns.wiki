@@ -145,6 +145,14 @@ notes from brian:
 
 ### cascading representation
 
+all sub-ops really do need all four arg slots to be fully functional, so perhaps sub-ops could be represented as an underline in the corresponding cell (imagine below actually is an underline, not bracketing `_`)
+
+```
+ 24  NOT      _1_    3  ---  ---  
+```
+
+fully unfolded:
+
 ```
  24  NOT      ---  ---  ---  ---
    1  ADD     ---  ---  ---  ---
