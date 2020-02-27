@@ -2,7 +2,7 @@ tehn@black:~$ cat tracker.txt
 
 norns tracker.
 
-keyboard-navigated data lists, within the norns interface.
+keyboard-navigated data lists, within the norns interface. (also enable much functionality via enc/key w/o keyboard).
 
 
 ```
@@ -87,7 +87,9 @@ questions:
 
 ---
 
-ooo dope dope! this is super inspiring!!i love the idea of using * as a way to branch off a cell. as far as UI, i’d love for this to manifest visually. so if the user is first presented with this as home:
+from dan:
+
+i love the idea of using * as a way to branch off a cell. as far as UI, i’d love for this to manifest visually. so if the user is first presented with this as home:
 
 ```
  fun    a     b     c     d
@@ -138,3 +140,60 @@ note val           (1/2)  R     2   [---]
 and arrow-up again gets you home. and maybe SHIFT + arrow-up immediately gets you home from wherever you are in the stack.
 
 ---
+
+notes from brian:
+
+### cascading representation
+
+```
+ 24  NOT      ---  ---  ---  ---
+   1  ADD     ---  ---  ---  ---
+    1  RAR    ---  ---  ---  ---
+    2  ADD    ---  ---  ---  ---
+   2  SUB     ---  ---  ---  ---
+```
+
+- show line numbers
+- keep "data" aligned
+- nest ops according to assignment, with sub-line number referring to arg assignment (in this case, `ADD` is chained to the first arg of `NOT`, etc)
+
+### inc op (which operates on "self")
+
+```
+INC     N  MIN  MAX  WRP
+```
+
+- N --- amount to increment (default 1, can be negative, or OP)
+- MIN / MAX --- limits
+- WRP --- wrap (default 0=off) wrap around limits
+
+ex:
+
+```
+ 12  ADD    1  2
+   1  INC   3
+```
+
+on each execution, the first arg gets incremented by 3
+
+need some UI to highlight the connection between the first arg and the INC op line
+
+### clocks
+
+- specify source per track
+- source can be another track's clock ie
+
+```
+tr1 = crow in 1
+tr2 = tr1
+tr3 = none
+tr4 = tr3
+
+so 1/2 and 3/4 are sync'd, tr3 called manually via op)
+```
+
+- "next" function ie `t[2].next(n)` where `n` can be whatever value (respects track loop position/etc)
+
+### position
+
+- functions for cue vs. set+execute.
