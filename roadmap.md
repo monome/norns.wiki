@@ -9,6 +9,7 @@
 - rec/playhead ducking system
 - added rise+fall slew times for numerous parameters, which means a ton of params for the lua interface. how do we manage this? also easing functions?
 - multi-stage envelopes handled in lua (must decide a syntax)
+- fix: queue for value-time segments, ie: set value 1 with time 0 and immediately value 0 over time 10. currently this requires a delay so the first pair doesn't get overwritten
 - new saturation/bitcrush
 - filter topology change
 
