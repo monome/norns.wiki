@@ -1,5 +1,6 @@
 # norns roadmap
 
+
 ## softcut
 
 - see https://github.com/monome/softcut-lib/pull/26
@@ -11,6 +12,7 @@
 - fix: queue for value-time segments, ie: set value 1 with time 0 and immediately value 0 over time 10. currently this requires a delay so the first pair doesn't get overwritten
 - new saturation/bitcrush
 - filter topology change
+- waveforms and buffer ops @csboling
 
 
 ## supercollider
@@ -30,3 +32,45 @@
 - initial proposition: swap out INSERT and AUX processes (which are currently hardcoded in crone)
 - further: more insert points? ie, run a synth as the input to softcut/etc
 - lv2 param interface -> norns lua param system
+
+
+## menu / system
+
+- general overhaul: persistent vu's, reworked "info" screen, mixer, +
+- rename `SYSTEM` to `SETTINGS`. in the docs, rename "menu"/"not play" mode to "SYSTEM" for clarity.
+- keyboard support for menu nav
+- refine TAPE UI
+- devices "basic utilities" ie grid rotation/intensity, midi monitor/passthru
+- pset defaults / script-supplied psets / script remembers last pset
+
+
+## lua / docs
+
+- overhaul/evaluate library organization, syntax consistency
+- additional libs for common musical needs (identify)
+- documentation overhaul, including reworking studies and creation of various smaller studies/recipes
+- manually edited/curated "script reference" API, not luadoc
+
+
+## modules
+
+- sky @ngwese
+- tracker @tehn
+
+
+## matron
+
+- finish cairo threading
+- clock updates (?)
+
+
+## maiden / maiden-repl
+
+- various possible feature improvements (?)
+
+
+## disk image
+
+- new kernel
+- update to buster
+- possible update to supercollider
