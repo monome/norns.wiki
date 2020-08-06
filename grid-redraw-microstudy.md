@@ -1,6 +1,6 @@
-first 6 rows: momentary press
-7th row: quick toggle
-8th row: hold-to-toggle
+first 6 rows: momentary press  
+7th row: quick toggle  
+8th row: hold-to-toggle  
 
 ```lua
 g = grid.connect()
