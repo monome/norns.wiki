@@ -1,4 +1,5 @@
-first 6 rows: momentary press  
+first 5 rows: momentary press  
+6th row: switch  
 7th row: quick toggle  
 8th row: hold-to-toggle  
 
@@ -8,21 +9,32 @@ g = grid.connect()
 grid_dirty = true
 
 function init()
-  counter, toggled, momentary = {},{},{}
-  for i = 1,16 do
-    counter[i], toggled[i], momentary[i] = {},{},{}
-    for j = 1,8 do
-      -- counter[i][j] = nil -- uninitialized is already nil
-      toggled[i][j] = false
-      momentary[i][j] = false
+  counter, toggle, momentary, switch = {},{},{},{"x","y"}
+
+  for x = 1,16 do
+    momentary[x] = {}
+    counter[x] = {}
+    toggle[x] = {}
+    for y = 1,5 do
+      momentary[x][y] = false
+    end
+    for y = 7,8 do
+      -- counter[x][y] = nil -- uninitialized is already nil
+      toggle[x][y] = false
     end
   end
+
+  switch["x"] = 1
+  switch["y"] = 6
+
   clock.run(grid_update)
 end
 
 function g.key(x,y,z)
-  if y >= 1 and y <= 6 then
+  if y >= 1 and y <= 5 then
     momentary_press(x,y,z)
+  elseif y == 6 and z == 1 then
+    switch_press(x,y)
   elseif y == 7 then
     if z == 1 then
       short_toggle(x,y)
@@ -39,14 +51,14 @@ function g.key(x,y,z)
 end
 
 function long_toggle(x,y)
-  clock.sleep(1) -- hold time is defined as 1 second
-  toggled[x][y] = not toggled[x][y]
+  clock.sleep(1)
+  toggle[x][y] = not toggle[x][y]
   counter[x][y] = nil -- set this to nil so key-up doesn't trigger a shortpress
   grid_dirty = true
 end
 
 function short_toggle(x,y)
-  toggled[x][y] = not toggled[x][y]
+  toggle[x][y] = not toggle[x][y]
   grid_dirty = true
 end
 
@@ -55,15 +67,22 @@ function momentary_press(x,y,z)
   grid_dirty = true
 end
 
+function switch_press(x,y)
+  switch["x"] = x
+  switch["y"] = y
+  grid_dirty = true
+end
+
 function grid_redraw()
   g:all(0)
   for x=1,16 do
     for y=1,8 do
-      if toggled[x][y] or momentary[x][y] then
+      if toggle[x][y] or momentary[x][y] then
         g:led(x,y,15)
       end
     end
   end
+  g:led(switch["x"],switch["y"],15)
   g:refresh()
 end
 
@@ -73,7 +92,7 @@ function grid_update()
       grid_redraw()
       grid_dirty = false
     end
-    clock.sleep(1/30) -- 30fps refresh rate
+    clock.sleep(1/30)
   end
 end
 ```
