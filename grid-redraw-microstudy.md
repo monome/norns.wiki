@@ -20,7 +20,7 @@ function g.key(x,y,z)
   if y >= 1 and y <= 6 then
     momentary_press(x,y,z)
   elseif y == 7 then
-    if z == 0 then
+    if z == 1 then
       short_toggle(x,y)
     end
   elseif y == 8 then
