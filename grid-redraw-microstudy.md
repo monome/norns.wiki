@@ -9,26 +9,46 @@ g = grid.connect()
 grid_dirty = true
 
 function init()
-  counter, toggle, momentary, switch = {},{},{},{"x","y"}
+  build_momentary_area()
+  build_switch_area()
+  build_toggle_area()
+  build_counter()
+  clock.run(grid_update)
+end
 
+function build_toggle_area()
+  toggle = {}
   for x = 1,16 do
-    momentary[x] = {}
-    counter[x] = {}
     toggle[x] = {}
-    for y = 1,5 do
-      momentary[x][y] = false
-    end
     for y = 7,8 do
-      -- counter[x][y] = nil -- uninitialized is already nil
       toggle[x][y] = false
     end
   end
+end
 
+function build_momentary_area()
+  momentary = {}
+  for x = 1,16 do
+    momentary[x] = {}
+    for y = 1,5 do
+      momentary[x][y] = false
+    end
+  end
+end
+
+function build_switch_area()
+  switch = {"x","y"}
   switch["x"] = 1
   switch["y"] = 6
-
-  clock.run(grid_update)
 end
+
+function build_counter()
+  counter = {}
+  for x = 1,16 do
+    counter[x] = {}
+  end
+end
+
 
 function g.key(x,y,z)
   if y >= 1 and y <= 5 then
