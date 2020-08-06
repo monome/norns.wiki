@@ -32,6 +32,7 @@ function build_toggle_area()
     counter[x] = {}
     toggle[x] = {}
     for y = 7,8 do
+      -- counters don't need futher initialization because they start as nil
       toggle[x][y] = false
     end
   end
