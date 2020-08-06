@@ -12,18 +12,7 @@ function init()
   build_momentary_area()
   build_switch_area()
   build_toggle_area()
-  build_counter()
   clock.run(grid_update)
-end
-
-function build_toggle_area()
-  toggle = {}
-  for x = 1,16 do
-    toggle[x] = {}
-    for y = 7,8 do
-      toggle[x][y] = false
-    end
-  end
 end
 
 function build_momentary_area()
@@ -36,19 +25,23 @@ function build_momentary_area()
   end
 end
 
+function build_toggle_area()
+  toggle = {}
+  counter = {}
+  for x = 1,16 do
+    counter[x] = {}
+    toggle[x] = {}
+    for y = 7,8 do
+      toggle[x][y] = false
+    end
+  end
+end
+
 function build_switch_area()
   switch = {"x","y"}
   switch["x"] = 1
   switch["y"] = 6
 end
-
-function build_counter()
-  counter = {}
-  for x = 1,16 do
-    counter[x] = {}
-  end
-end
-
 
 function g.key(x,y,z)
   if y >= 1 and y <= 5 then
@@ -70,18 +63,6 @@ function g.key(x,y,z)
   end
 end
 
-function long_toggle(x,y)
-  clock.sleep(1)
-  toggle[x][y] = not toggle[x][y]
-  counter[x][y] = nil -- set this to nil so key-up doesn't trigger a shortpress
-  grid_dirty = true
-end
-
-function short_toggle(x,y)
-  toggle[x][y] = not toggle[x][y]
-  grid_dirty = true
-end
-
 function momentary_press(x,y,z)
   momentary[x][y] = z == 1 and true or false
   grid_dirty = true
@@ -90,6 +71,18 @@ end
 function switch_press(x,y)
   switch["x"] = x
   switch["y"] = y
+  grid_dirty = true
+end
+
+function short_toggle(x,y)
+  toggle[x][y] = not toggle[x][y]
+  grid_dirty = true
+end
+
+function long_toggle(x,y)
+  clock.sleep(1)
+  toggle[x][y] = not toggle[x][y]
+  counter[x][y] = nil -- set this to nil so key-up doesn't trigger a shortpress
   grid_dirty = true
 end
 
