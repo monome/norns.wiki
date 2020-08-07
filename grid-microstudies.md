@@ -179,7 +179,7 @@ end
 
 foundation for a step sequencer -- 16 columns of switches, stealing vertically.
 
-#### core concepts
+#### core concepts:
 - using nested tables + methods to segment grid display
 
 ```lua
