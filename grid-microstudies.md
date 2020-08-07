@@ -1,3 +1,15 @@
+## TOC
+- [simple redraw](#simple-redraw)
+- [momentary keys](#momentary-keys)
+- [toggles](#toggles)
+- [switches](#switches)
+- [range](#range)
+- [sliders](#sliders)
+
+
+***
+
+
 ### simple redraw
 
 classic, all keys are basically switches. press a new one, it lights up as the previous selection goes out.
