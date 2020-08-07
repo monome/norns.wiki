@@ -135,10 +135,10 @@ function init()
     counter[x] = {}
     for y = 1,8 do
       toggled[x][y] = false
-      -- counters don't need further initialization because they start as nil
+      -- counters don't need futher initialization because they start as nil
     end
   end
-  clock.run(grid_update)
+  clock.run(grid_redraw_clock)
 end
 
 function g.key(x,y,z)
@@ -176,7 +176,7 @@ function grid_redraw()
   g:refresh()
 end
 
-function grid_update()
+function grid_redraw_clock()
   while true do
     if grid_dirty then
       grid_redraw()
