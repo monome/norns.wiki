@@ -220,7 +220,7 @@ end
 function grid_redraw()
   g:all(0)
   for i = 1,16 do
-    g:led(x, switch[i].y, 15)
+    g:led(i, switch[i].y, 15)
   end
   g:refresh()
 end
