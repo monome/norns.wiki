@@ -2,6 +2,7 @@
 - [simple redraw](#simple-redraw)
 - [momentary keys](#momentary-keys)
 - [toggles](#toggles)
+- [machine states](#machine-states)
 - [switches](#switches)
 - [range](#range)
 - [sliders](#sliders)
@@ -186,6 +187,87 @@ function grid_redraw_clock()
   end
 end
 ```
+
+### machine states
+
+sorta like toggles, but a long press momentarily inverts the state of the key whereas a short press flips the state.
+
+```lua
+g = grid.connect()
+
+grid_dirty = true
+
+function init()
+  toggled = {}
+  alt = {}
+  counter = {}
+  for x = 1,16 do
+    toggled[x] = {}
+    alt[x] = {}
+    counter[x] = {}
+    for y = 1,8 do
+      toggled[x][y] = false
+      alt[x][y] = false
+      -- counters don't need futher initialization because they start as nil
+    end
+  end
+  clock.run(grid_redraw_clock)
+end
+
+function g.key(x,y,z)
+  if z == 1 then
+    counter[x][y] = clock.run(long_press,x,y)
+  elseif z == 0 then
+    if counter[x][y] then -- long press still waiting
+      clock.cancel(counter[x][y])
+      short_press(x,y)
+    end
+    long_release(x,y)
+  end
+end
+
+function long_press(x,y)
+  clock.sleep(0.25)
+  alt[x][y] = true
+  counter[x][y] = nil -- set this to nil so key-up doesn't trigger a shortpress
+  grid_dirty = true
+end
+
+function long_release(x,y)
+  alt[x][y] = false
+  grid_dirty = true
+end
+
+function short_press(x,y)
+  toggled[x][y] = not toggled[x][y]
+  grid_dirty = true
+end
+
+function grid_redraw()
+  g:all(0)
+  for x=1,16 do
+    for y=1,8 do
+      if toggled[x][y] and not alt[x][y] then
+        g:led(x,y,15)
+      elseif alt[x][y] then
+        g:led(x,y,toggled[x][y] == true and 0 or 15)
+      end
+    end
+  end
+  g:refresh()
+end
+
+function grid_redraw_clock()
+  while true do
+    if grid_dirty then
+      grid_redraw()
+      grid_dirty = false
+    end
+    clock.sleep(1/30)
+  end
+end
+```
+
 
 ### switches
 
