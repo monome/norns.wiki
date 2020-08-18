@@ -12,10 +12,10 @@ these microstudies have been designed with simplicity and extensibility in mind.
 - [simple redraw](#simple-redraw)
 - [momentary keys](#momentary-keys)
 - [toggles](#toggles)
-- [machine states](#machine-states)
+- [state machine](#state-machine)
 - [switches](#switches)
 - [range](#range)
-- [sliders](#sliders)
+- [meters](#meters)
 
 ***
 
@@ -234,48 +234,56 @@ end
 - modify the script so that a long press on an unlit key toggles the key at full-bright (current behavior: only a short press can toggle an unlit key)
 - modify the script so that a short press on full-bright key drops to half-bright (current behavior: only a long press on a full-bright key will drop to half-bright)
 
-### machine states
+### state machine
 
-sorta like toggles, but a long press momentarily inverts the state of the key whereas a short press flips the state.
+sorta like toggles, but a long press momentarily inverts the state of the key whereas a short press flips the state. very useful for alt menus + modifiers and doesn't require dedicating any real-estate to single-purpose "meta" keys.
+
+#### core concepts:
+- implementing a low-level state machine
+- using `clock` to track held time
+- managing `clock` state to cancel clocks with unmet criteria
 
 ```lua
 g = grid.connect()
 
-grid_dirty = true
-
 function init()
-  toggled = {}
-  alt = {}
+  grid_dirty = true
+
+  toggled = {} -- meta-table to track the toggled state of each grid key
+  alt = {} -- meta-table to track the alt state of each grid key
   counter = {}
-  for x = 1,16 do
+
+  for x = 1,16 do -- 16 cols
     toggled[x] = {}
     alt[x] = {}
     counter[x] = {}
-    for y = 1,8 do
+    for y = 1,8 do -- 8 rows
       toggled[x][y] = false
       alt[x][y] = false
       -- counters don't need futher initialization because they start as nil
     end
   end
+
   clock.run(grid_redraw_clock)
 end
 
 function g.key(x,y,z)
-  if z == 1 then
-    counter[x][y] = clock.run(long_press,x,y)
-  elseif z == 0 then
-    if counter[x][y] then -- long press still waiting
-      clock.cancel(counter[x][y])
-      short_press(x,y)
+  if z == 1 then -- if a key is pressed...
+    counter[x][y] = clock.run(long_press,x,y) -- start counting toward a long press.
+  elseif z == 0 then -- if a key is released...
+    if counter[x][y] then -- if the long press counter is still active...
+      clock.cancel(counter[x][y]) -- kill the long press counter,
+      short_press(x,y) -- because it's a short press.
+    else -- if there was a long press...
+      long_release(x,y) -- release the long press.
     end
-    long_release(x,y)
   end
 end
 
 function long_press(x,y)
-  clock.sleep(0.25)
+  clock.sleep(0.25) -- 0.25 second press = long press
   alt[x][y] = true
-  counter[x][y] = nil -- set this to nil so key-up doesn't trigger a shortpress
+  counter[x][y] = nil -- set this to nil so key-up doesn't trigger a short press
   grid_dirty = true
 end
 
@@ -314,23 +322,28 @@ function grid_redraw_clock()
 end
 ```
 
+#### try this:
+
+- short press = half-bright, long press = full-bright
+- only during a long press, draw additional LEDs
+- allow new toggles to be entered during a long press which are *only* redrawn during long presses
 
 ### switches
 
 foundation for a step sequencer -- 16 columns of switches, stealing vertically.
 
 #### core concepts:
-- using nested tables + methods to segment grid display
+
+- using nested tables to segment the grid display
 
 ```lua
 g = grid.connect()
 
-grid_dirty = true
-
 function init()
+  grid_dirty = true
   switch = {}
-  for i = 1,16 do
-    switch[i] = {y = 8}
+  for i = 1,16 do -- since we want rows to steal from each other, we only set up unique indices for columns
+    switch[i] = {y = 8} -- equivalent to switch[i]["y"] = 8
   end
   clock.run(grid_redraw_clock)
 end
@@ -361,12 +374,18 @@ function g.key(x,y,z)
 end
 ```
 
+#### try this:
+
+- add a moving playhead indicator
+- incorporate a long press to modify and display an additional table of switches
+
 ### range
 
-hold a grid key and press another to establish a range. move the range around. destroy it.
+hold a grid key and press another in the same row to establish a range. pressing a single key will establish a new start point for the range, so long as the entire range can fit. establishing a negative range resets to 1.
 
 #### core concepts:
-- nested tables with multiple methods to track state
+
+- using nested tables with multiple elements to track state
 - using if/then conditions to define all possible interactions
 
 ```lua
@@ -376,7 +395,7 @@ function init()
   grid_dirty = true
   range = {}
   for i = 1,8 do
-    range[i] = {x1 = 1, x2 = 1, held = 0}
+    range[i] = {x1 = 1, x2 = 1, held = 0} -- equivalent to range[i]["x1"], range[i]["x2"], range[i]["held"]
   end
   clock.run(grid_redraw_clock)
 end
@@ -403,32 +422,42 @@ end
 
 function g.key(x,y,z)
   if z == 1 then
-    range[y].held = range[y].held + 1
+    range[y].held = range[y].held + 1 -- tracks how many keys are down
     local difference = range[y].x2 - range[y].x1
-    if range[y].held == 1 then
+    local original = {x1 = range[y].x1, x2 = range[y].x2} -- keep track of the original positions, in case we need to restore them
+    if range[y].held == 1 then -- if there's one key down...
       range[y].x1 = x
       range[y].x2 = x
-      if difference > 0 and x + difference < 16 then
-        range[y].x2 = x + difference
-      elseif difference > 0 then
-        range[y].x2 = 16
+      if difference > 0 then -- and if there's a range...
+        if x + difference <= 16 then -- and if the new start point can accommodate the range...
+          range[y].x2 = x + difference -- set the range's start point to the selectedc key.
+        else -- otherwise, if there isn't enough room to move the range...
+          -- restore the original positions.
+          range[y].x1 = original.x1
+          range[y].x2 = original.x2
+        end
       end
-    elseif range[y].held == 2 then
-      range[y].x2 = x
+    elseif range[y].held == 2 then -- if there's two keys down...
+      range[y].x2 = x -- set an range endpoint.
     end
-    if range[y].x2 < range[y].x1 then
-      range[y].x2 = range[y].x1
+    if range[y].x2 < range[y].x1 then -- if our second press is before our first...
+      range[y].x2 = range[y].x1 -- destroy the range.
     end
-  elseif z == 0 then
-    range[y].held = range[y].held - 1
+  elseif z == 0 then -- if a key is released...
+    range[y].held = range[y].held - 1 -- reduce the held count by 1.
   end
   grid_dirty = true
 end
 ```
 
-### sliders
+#### try this:
 
-16 vertical sliders, use E3 to change height.
+- add a moving playhead indicator in each row
+- incorporate a long press to reset the range to 1
+
+### meters
+
+16 vertical meters, use E3 to change height. great for step sequencers or showing parameter + variable states.
 
 #### core concepts:
 - more advanced table nesting + methods
@@ -482,3 +511,9 @@ function enc(n,d)
   end
 end
 ```
+
+#### try this:
+
+- add a moving playhead indicator across the grid which runs across the top-most key in each column
+- add a mechanism to the bottom row which dynamically sets a range to restrict the playhead's movement
+- add long presses as a way to toggle between two different meter states
