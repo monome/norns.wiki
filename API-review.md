@@ -1,6 +1,7 @@
 # DOCS
 
 - modules vs. classes --- seems confusing to newcomers
+- issue of categorization, as it seems less than ideal to have a flat list of libs without any sense of sorting (ie, main stuff like screen, midi, etc and then other things like intonation, elca... and then the utils...
 
 # clock
 
@@ -89,5 +90,43 @@
 
 (ok?)
 
+# osc
+
+- there's a function to send to crone, but the description says sclang?
+
+# control
+
+- this is the only param type that has documentation, and it's presented top-level instead of params.control (if that's what makes sense?)
+- generally this probably shouldn't even be here because the user-facing interface is through `paramset` and this isn't used directly
+
+# paramset
+
+(ok?)
+
+# screen
+
+(ok?)
+
+# beatclock
+
+- this is effectively obsolete and we should consider removing it
+
+# elca
+
+(ok?)
+
+# EnvGraph, FilterGraph, Graph, UI
+
+- camelcase name
+- UI category
+- docs look good
+
+# pattern
+
+- needs description
+
+# voice
+
+- needs more description
 
 
