@@ -1,6 +1,5 @@
 # DOCS
 
-- modules vs. classes --- seems confusing to newcomers
 - issue of categorization, as it seems less than ideal to have a flat list of libs without any sense of sorting (ie, main stuff like screen, midi, etc and then other things like intonation, elca... and then the utils...
 
 # clock
@@ -11,8 +10,9 @@
 # crow
 
 - input and output functions not listed
-- `core.crow.ii_actions` is in a separate file, how can we exclude
+- `core.crow.ii_actions` is in a separate file
 - `core.crow.ii_events` also
+- `lib.crow.asl` needs docs
 
 # softcut
 
@@ -20,7 +20,6 @@
 
 # lib.container.*
 
-- the tree structure of these feels off compared to the rest of the API (ie lib.container.*) which is likely due to the subfoldering, how do we want to treat this?
 - some missing docs
 
 # er
