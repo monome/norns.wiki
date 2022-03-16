@@ -33,3 +33,5 @@ median = 0.0
 q1 = 0.0
 q3 = 0.0
 ```
+![data_softcut_20220315_235751](https://user-images.githubusercontent.com/94855/158508564-92c046a4-4e9d-4946-afbf-dc9169ab8e0d.svg)
+
