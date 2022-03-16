@@ -3,6 +3,8 @@ https://github.com/catfact/norns-baseline
 
 the goal is to keep a record of baseline performance characteristics running on the `main` branch, so that impact of proposed changes may be accurately assessed.
 
+(plot generator and captured data repo: https://github.com/catfact/norns-perf-plot)
+
 -----
 
 2022.03.15
