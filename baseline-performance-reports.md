@@ -13,6 +13,7 @@ note that time series are plotted with a fixed Y-axis scale (for better comparis
 
 <details>
 <summary>latest released image on CM3 factory norns</summary>
+
 ```toml
 [meta]
 norns_version = "b4c4210f  (HEAD -> main, tag: v2.7.0, origin/main, origin/HEAD) 220306 (#1523)"
