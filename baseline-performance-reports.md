@@ -9,10 +9,9 @@ note that time series are plotted with a fixed Y-axis scale (for better comparis
 
 -----
 
-2022.03.15
-
-latest released image on CM3 factory norns 
-
+# 2022.03.15 
+## latest released image on CM3 factory norns 
+[details]
 ```
 [meta]
 norns version = "b4c4210f  (HEAD -> main, tag: v2.7.0, origin/main, origin/HEAD) 220306 (#1523)"
@@ -37,5 +36,6 @@ median = 0.0
 q1 = 0.0
 q3 = 0.0
 ```
+[/details]
 ![data_softcut_20220315_235751](https://user-images.githubusercontent.com/94855/158508564-92c046a4-4e9d-4946-afbf-dc9169ab8e0d.svg)
 
