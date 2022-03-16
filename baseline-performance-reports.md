@@ -10,12 +10,13 @@ note that time series are plotted with a fixed Y-axis scale (for better comparis
 -----
 
 # 2022.03.15 
-## latest released image on CM3 factory norns 
+
 <details>
-```
+<summary>latest released image on CM3 factory norns</summary>
+```toml
 [meta]
-norns version = "b4c4210f  (HEAD -> main, tag: v2.7.0, origin/main, origin/HEAD) 220306 (#1523)"
-softcut version = "865db6a  (HEAD) remove more boost stuff"
+norns_version = "b4c4210f  (HEAD -> main, tag: v2.7.0, origin/main, origin/HEAD) 220306 (#1523)"
+softcut_version = "865db6a  (HEAD) remove more boost stuff"
 N = 500
 period = 0.25
 
