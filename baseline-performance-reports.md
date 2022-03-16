@@ -1,0 +1,35 @@
+using this script to record performance metrics:
+https://github.com/catfact/norns-baseline
+
+the goal is to keep a record of baseline performance characteristics running on the `main` branch, so that impact of proposed changes may be accurately assessed.
+
+-----
+
+2022.03.15
+
+latest released image on CM3 factory norns 
+
+```
+[meta]
+norns version = "b4c4210f  (HEAD -> main, tag: v2.7.0, origin/main, origin/HEAD) 220306 (#1523)"
+softcut version = "865db6a  (HEAD) remove more boost stuff"
+N = 500
+period = 0.25
+
+
+[cpu]
+min = 69.97388458252
+max = 96.140419006348
+mean = 76.430477737427
+median = 75.187767028809
+q1 = 74.975128173828
+q3 = 75.801221847534
+
+[xruns]
+min = 0.0
+max = 31.0
+mean = 0.318
+median = 0.0
+q1 = 0.0
+q3 = 0.0
+```
