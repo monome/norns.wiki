@@ -9,10 +9,10 @@ note that time series are plotted with a fixed Y-axis scale (for better comparis
 
 -----
 
-# 2022.03.15 
+# 220306 image
 
 <details>
-<summary>latest released image, CM3</summary>
+<summary>CM3</summary>
 
 ```toml
 [meta]
@@ -20,7 +20,6 @@ norns_version = "b4c4210f  (HEAD -> main, tag: v2.7.0, origin/main, origin/HEAD)
 softcut_version = "865db6a  (HEAD) remove more boost stuff"
 N = 500
 period = 0.25
-
 
 [cpu]
 min = 69.97388458252
@@ -47,7 +46,46 @@ q3 = 0.0
 
 
 <details>
-<summary>latest released image, pi4 / CS4721</summary>
+<summary>cm3+</summary>
+
+```toml
+[meta]
+norns_version = "b4c4210  (HEAD -> main, tag: v2.7.0, origin/main, origin/HEAD) 220306 (#1523)"
+softcut_version = "865db6a  (HEAD, origin/remove-boost-from-lib) remove more boost stuff"
+N = 500
+period = 0.25
+
+[speed]
+"cpu_hz_start" = 1200000
+"cpu_hz_mid" = 1200000
+"cpu_hz_end" = 1200000
+
+[load]
+min = 73.167877197266
+max = 86.176177978516
+mean = 74.053750411987
+median = 73.950454711914
+q1 = 73.69225692749
+q3 = 74.220598220825
+
+
+[xruns]
+min = 0.0
+max = 0.0
+mean = 0.0
+median = 0.0
+q1 = 0.0
+q3 = 0.0
+```
+
+![data_softcut_20220317_002030](https://user-images.githubusercontent.com/94855/158780560-00d9009f-08c4-4991-96af-3905a7143962.svg)
+
+</details>
+
+------
+
+<details>
+<summary>pi4</summary>
 
 ```toml
 [meta]
