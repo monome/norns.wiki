@@ -47,7 +47,7 @@ q3 = 0.0
 
 
 <details>
-<summary>latest released imag, pi4 / CS4721</summary>
+<summary>latest released image, pi4 / CS4721</summary>
 
 ```toml
 [meta]
