@@ -12,7 +12,7 @@ note that time series are plotted with a fixed Y-axis scale (for better comparis
 # 220306 image
 
 <details>
-<summary>CM3</summary>
+<summary>cm3</summary>
 
 ```toml
 [meta]
