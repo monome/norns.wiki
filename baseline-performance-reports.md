@@ -12,7 +12,7 @@ note that time series are plotted with a fixed Y-axis scale (for better comparis
 # 2022.03.15 
 
 <details>
-<summary>latest released image on CM3 factory norns</summary>
+<summary>latest released image, CM3</summary>
 
 ```toml
 [meta]
@@ -47,7 +47,7 @@ q3 = 0.0
 
 
 <details>
-<summary>latest released image on pi4 / CS4721</summary>
+<summary>latest released imag, pi4 / CS4721</summary>
 
 ```toml
 [meta]
